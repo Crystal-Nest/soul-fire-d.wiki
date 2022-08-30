@@ -1,0 +1,1 @@
+If you have any suggestion/question about this wiki please open an issue following the Documentation Enhancement template.
