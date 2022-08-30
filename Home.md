@@ -8,7 +8,3 @@ Furthermore the following 2 points are **not** covered but assumed completed:
 2. (Optional) You have setup your own logic for world generation of your custom Fire block.
 
 Use the side navbar to navigate between topics and enjoy!
-
-***
-
-If you have any suggestion/question about this wiki please open an issue following the Documentation Enhancement template.
