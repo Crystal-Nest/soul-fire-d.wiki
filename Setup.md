@@ -28,7 +28,8 @@ The following are the sprites used for soul fire, which set the example you shou
 Once you have your own sprites, you need to put them under `assets/modid/textures/block/` (`modid` should be your own Mod Id).
 
 ## Registering your block
-##### _This section assumes you already know how to register a custom block._
+_This section assumes you already know how to register a custom block._
+
 Minecraft only loads textures that are actually used, so other than adding your fire sprites as explained above, you need your fire block to make use of them.  
 To do so you need, under `assets/modid/models/block/` in your fire model JSONs, to describe how to apply the textures to your fire block.  
 For example here's how Minecraft does it for soul fire: [soul_fire_models.zip](https://github.com/Nyphet/soul-fire-d/files/9477972/soul_fire_models.zip)  
