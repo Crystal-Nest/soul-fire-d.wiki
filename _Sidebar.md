@@ -1,4 +1,4 @@
-## [Home](https://github.com/Nyphet/soul-fire-d/wiki)
+### [Home](https://github.com/Nyphet/soul-fire-d/wiki)
 ## [Setup](https://github.com/Nyphet/soul-fire-d/wiki/Setup)
 * [Adding Soul Fire'd as a dependency](https://github.com/Nyphet/soul-fire-d/wiki/Setup#adding-soul-fired-as-a-dependency)
 * [Fire Id](https://github.com/Nyphet/soul-fire-d/wiki/Setup#fire-id)
