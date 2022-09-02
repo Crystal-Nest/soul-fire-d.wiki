@@ -1,0 +1,6 @@
+## [Home](https://github.com/Nyphet/soul-fire-d/wiki)
+## [Setup](https://github.com/Nyphet/soul-fire-d/wiki/Setup)
+## [Registering your Fire](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire)
+### [](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#registering)
+### [](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#registering)
+## [Using the API](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API)
