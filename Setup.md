@@ -16,7 +16,7 @@ If you ever need to reference the Ids of normal fire and soul fire it's strongly
 ## Assets and project structure
 Vanilla fires, aka normal fire and soul fire, use 2 different sprite animations to render.  
 We will call them _sprite0_ and _sprite1_. They are both used to render the fire you see on entities, but _sprite1_ is the only one used to render the player's screen overlay.  
-So first thing you need is your own pair of fire animated sprites. They need to be animated PNGs with a .mcmeta file describing the order of each frame.  
+So first thing you need is your own pair of fire animated sprites. They need to be animated PNGs with a `.mcmeta` file describing the order of each frame.  
 It's required to follow this format when naming your fire sprites:  
 **_fire_id_**_fire_0.png  
 **_fire_id_**_fire_0.png.mcmeta  
