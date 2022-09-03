@@ -9,9 +9,9 @@ Let's break down in small steps how it's done:
 3. Tweaking the `Fire`:  
    Only 2 properties are **required**: your Mod Id and your [Fire Id](https://github.com/Nyphet/soul-fire-d/wiki/Setup#fire-id).  
    However, most likely you want to change some other properties from their default value, for example the damage and the source block. More on this below.
-4. Building the `Fire`:
+4. Building the `Fire`:  
    It's as simple as calling `build()`.
-5. Registering the `Fire`:
+5. Registering the `Fire`:  
    Once you have built your `Fire` instance, pass it as parameter to `FireManager.registerFire(Fire)`.
 
 For example, here's how Soul Fire is registered using the API:
