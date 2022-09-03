@@ -11,7 +11,7 @@ Uniqueness aside, there's only 1 rule every Fire Id needs to follow: to not be `
 The only 2 reserved Fire Ids are `""` for normal fire (which is the only exception to the above mentioned rule) and `"soul"` for soul fire.  
 Any invalid Id will be treated as if it represents normal fire.
 
-If you ever need to reference the Ids of normal fire and soul fire it's strongly recommended to use [FireManager#BASE_FIRE_ID](https://github.com/Nyphet/soul-fire-d/blob/1.19.2/forge/src/main/java/crystalspider/soulfired/api/FireManager.java#L33) and [FireManager#SOUL_FIRE_ID](https://github.com/Nyphet/soul-fire-d/blob/1.19.2/forge/src/main/java/crystalspider/soulfired/api/FireManager.java#L38) (it's the same across all versions and loaders).
+If you ever need to reference the Ids of normal fire and soul fire it's strongly recommended to use `FireManager.BASE_FIRE_ID` and `FireManager.SOUL_FIRE_ID`.
 
 ## Assets and project structure
 Vanilla fires, aka normal fire and soul fire, use 2 different sprite animations to render.  
