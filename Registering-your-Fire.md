@@ -34,8 +34,54 @@ Trying to register multiple Fires with the same Fire Id won't throw, but only th
 
 The damage value can even be negative, in which case it will **heal** instead of **hurting**. More on this below.
 
-## More on registering
-TODO
+## Building a Fire
+Here's a description of each `FireBuilder` method, one by one with detailed explanation:
+- `setModId(String)`  
+  Sets the Mod Id, required.
+- `setId(String)`  
+  Sets the Fire Id, required.
+- `setDamage(float)`  
+  Sets the damage, defaults to `1.0F`.  
+  The damage can be either positive or negative. If negative the Fire will harm while if positive the Fire will heal.  
+  What just said can change when applied to undead mobs such as zombies and skeleton as explained below.
+- `setInvertHealAndHarm(boolean)`  
+  Sets the flag for inverting heal and harm for undeads, defaults to `false`.  
+  Determines whether to invert heal and harm for undeads.  
+  For example, if when set to `false` it harms mobs all the same, when set to `true` it will harm normal mobs and heal undeads like zombies and skeletons. Vice versa if when `false` it heals, when set to `true` it will heal normal mobs but harm undeads.
+- `setInFire(String)`  
+  Sets the `DamageSource` for when an entity is in or on a block providing fire, defaults to `DamageSource.IN_FIRE`.  
+  The only reason to change this from default is if you want a custom death message for your Fire, as the only parameter is the message id.
+- `setInFire()`  
+  Same as above, except the message id is generated from the Fire Id as `"in_" + id + "_fire"`.  
+  An `IllegalStateException` will be thrown if called before setting the Fire Id.
+- `setOnFire(String)`  
+  Sets the `DamageSource` for when an entity is burning, defaults to `DamageSource.ON_FIRE`.  
+  The only reason to change this from default is if you want a custom death message for your Fire, as the only parameter is the message id.
+- `setOnFire()`  
+  Same as above, except the message id is generated from the Fire Id as `"on_" + id + "_fire"`.  
+  An `IllegalStateException` will be thrown if called before setting the Fire Id.
+- `setHurtSound(SoundEvent)`  
+  Sets the hurt sound to play when a player is taking damage from the Fire, defaults to the hurt sound of normal fire.
+- `setSourceBlock(BlockState)`  
+  Sets the `BlockState` associated with the Fire, required.  
+  The `BlockState` is currently used only in Forge when the `RenderBlockScreenEffectEvent` is dispatched.  
+  Prefer the below method to this one.
+- `setSourceBlock(Block)`  
+  Sets the `BlockState` to the default BlockState of the given `Block`, required.
+  Same as above, but preferred.
+- `setFireAspect(Enchantment)`  
+  Sets the Fire Aspect Enchantment for the Fire, defaults to a new `FireTypedAspectEnchantment`.  
+  The Enchantment **must** implement the `FireTyped` interface otherwise it will not be set.  
+  More on this below.
+- `setFlame(Enchantment)`  
+  Sets the Flame Enchantment for the Fire, defaults to a new `FireTypedAspectEnchantment`.  
+  The Enchantment **must** implement the `FireTyped` interface otherwise it will not be set.  
+  More on this below.
+- `reset()`  
+  Resets all values cached in the `FireBuilder` to their default or to `null`.  
+- `build()`  
+  Returns a new `Fire` instance.  
+  If either Fire Id or Mod Id are not valid the method will throw an `IllegalStateException`.
 
 ## Overriding enchantments
 TODO
