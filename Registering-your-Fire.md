@@ -84,7 +84,15 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
   If either Fire Id or Mod Id are not valid the method will throw an `IllegalStateException`.
 
 ## Overriding enchantments
-TODO
+For each registered Fire a pair of enchantments needs to be created for consistency.  
+Fire Aspect and Flame will be created by default both with the following characteristics: very rare, treasure, tradeable, discoverable and not a curse.  
+If you wish to change these characteristics you can use `setFireAspect(Enchantment)` and `setFlame(Enchantment)` passing respectively a new `FireTypedAspectEnchantment` and a new `FireTypedArrowEnchantment` with the flags tweaked.  
+If you want more fine grained control over your enchantments you can extend both classes previously mentioned and override the behaviors you wish to change.  
 
 ## Client sided API
-TODO
+For Server side compatibility there's a part of the API that's only for the Client side. As such it must **never** be used Server side and if you really need to use it you need to check your current environment to avoid crashes.  
+For example a strategy could be to isolate your Client sided code in a package and use a static class of that package as an intermediary.  
+This way you can safely check your environment and then, only if Client side, call your static methods.  
+The Client sided API contains just the part responsible for handling the Fire sprites.  
+`FireClientManager` contains a copy of the list of registered `Fire`s, with the difference being that all Fires in here are `FireClient`s and just have references to the Mod Id, Fire Id and the sprites.  
+It is possible to get any Fire sprite using the apposite methods in `FireClientManager`.
