@@ -1,7 +1,8 @@
 ## Registering
 To make the API aware of your custom fire you need to register it.  
 It's **very important** to register your fire inside your mod constructor.  
-Let's break down in small steps how it's done:
+Once registering is done, everything is set for the Fire to work properly. This means you can also register another mod's fire and it will work!  
+Let's break down in small steps how registering is done:
 1. Creating a `Fire`:  
    A `Fire` instance is nothing more than a representation of your fire within the API. You need to register one to make the API aware of your fire and handle its behaviors.
 2. Getting a `FireBuilder`:  
