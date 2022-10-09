@@ -7,7 +7,7 @@
 * [Enchantments localization](https://github.com/Nyphet/soul-fire-d/wiki/Setup#enchantments-localization)
 ## [Registering your Fire](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire)
 * [Registering](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#registering)
-* [More on registering](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#more-on-registering)
+* [Building a Fire](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#building-a-fire)
 * [Overriding enchantments](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#overriding-enchantments)
 * [Client sided API](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#client-sided-api)
 ## [Using the API](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API)
