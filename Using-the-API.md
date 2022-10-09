@@ -15,10 +15,12 @@ Each method comes with a Javadoc explaining its use, most are getters, here some
   Returns a valid and registered Fire Id from the given `String`.
 
 ## Set on fire
-TODO
+All base cases are handled by this mod once a Fire is registered, for example you don't have to worry about setting an entity on fire when it goes into your fire source block.  
+However you may wish to set on a specific Fire a certain entity in a different situation from the base ones, for example with [Torch hit!](https://github.com/Nyphet/torch-hit) torch hits represent a new use case where handling setting on fire is needed.  
+To set on fire an entity while keeping this mod features you just need to call `FireManager.setOnFire(Entity, int, String)` passing it the entity you wish to set on fire, the amount of seconds the fire should last for and the Fire Id of the Fire.
 
 ## Clear fire
-TODO
+Removing any fire from any entity is as easy as using base Minecraft method `Entity.clearFire()` (`Entity.extinguish()` on Fabric).
 
-## Hurt/heal entities
+## Hurting and healing
 TODO
