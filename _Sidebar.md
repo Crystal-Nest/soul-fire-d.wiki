@@ -15,4 +15,4 @@
 * [Fire Manager](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#fire-manager)
 * [Set on fire](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#set-on-fire)
 * [Clear fire](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#clear-fire)
-* [Hurting and healing](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#Hurting-and-healing)
+* [Hurting and healing](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#hurting-and-healing)
