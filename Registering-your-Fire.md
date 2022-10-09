@@ -1,7 +1,6 @@
 ## Registering
 To make the API aware of your custom fire you need to register it.  
 It's **very important** to register your fire inside your mod constructor.  
-Once registering is done, everything is set for the Fire to work properly. This means you can also register another mod's fire and it will work!  
 Let's break down in small steps how registering is done:
 1. Creating a `Fire`:  
    A `Fire` instance is nothing more than a representation of your fire within the API. You need to register one to make the API aware of your fire and handle its behaviors.
@@ -83,6 +82,11 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
 - `build()`  
   Returns a new `Fire` instance.  
   If either Fire Id or Mod Id are not valid the method will throw an `IllegalStateException`.
+
+## Registering another mod's fire
+Once registering is done, everything is set for the Fire to work properly.  
+This means you can also register another mod's fire and it will work!  
+However you need to make sure the [Setup](https://github.com/Nyphet/soul-fire-d/wiki/Setup) is thoroughly followed, eventually adding the missing translations for enchantments or a texture pack to setup the fire sprites correctly.
 
 ## Overriding enchantments
 For each registered Fire a pair of enchantments needs to be created for consistency.  
