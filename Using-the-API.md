@@ -23,4 +23,11 @@ To set on fire an entity while keeping this mod features you just need to call `
 Removing any fire from any entity is as easy as using base Minecraft method `Entity.clearFire()` (`Entity.extinguish()` on Fabric).
 
 ## Hurting and healing
-TODO
+There are 3 ways to hurt/heal an entity with your custom Fire:
+1. Set the entity on fire as explained above and let the mod handle the rest
+2. Using `FireManager.damageInFire(Entity, String, DamageSource, float)`
+3. Using `FireManager.damageOnFire(Entity, String, DamageSource, float)`
+
+The difference between `damageInFire` and `damageOnFire` is the use context: `damageInFire` should be used when the entity is taking damage because it's inside or above a block considered as a fire source, like a campfire or a Fire block, while `damageOnFire` should be used when an entity is burning.  
+The API will take care of using the proper DamageSource, damage and choosing between hurting or healing.  
+You just need to pass to those methods the Entity you wish to hurt/heal, the Fire Id, the default DamageSource and default damage to use when no Fire was registered with the provided Fire Id.
