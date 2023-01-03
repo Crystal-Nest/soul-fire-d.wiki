@@ -90,7 +90,7 @@ However you need to make sure the [Setup](https://github.com/Nyphet/soul-fire-d/
 
 ## Overriding enchantments
 For each registered Fire a pair of enchantments needs to be created for consistency.  
-Fire Aspect and Flame will be created by default both with the following characteristics: very rare, treasure, tradeable, discoverable and not a curse.  
+Fire Aspect and Flame will be created by default both with the following characteristics: very rare, not only treasure, tradeable, discoverable and not a curse.  
 If you wish to change these characteristics you can use `setFireAspect(Enchantment)` and `setFlame(Enchantment)` passing respectively a new `FireTypedAspectEnchantment` and a new `FireTypedArrowEnchantment` with the flags tweaked.  
 If you want more fine grained control over your enchantments you can extend both classes previously mentioned and override the behaviors you wish to change.  
 
