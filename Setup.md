@@ -1,17 +1,70 @@
 Before jumping to using the API a few basic steps are required to make it work properly.  
 
 ## Adding Soul Fire'd as a dependency
-Soul Fire'd mod files are hosted by CurseForge, so to add it as a dependency you can follow the tutorial on [CurseMaven](https://www.cursemaven.com/).
+Soul Fire'd mod files are hosted by CurseForge, so to add it as a dependency you can follow the tutorial on [CurseMaven](https://www.cursemaven.com/).  
+In short, here's an example of the code to put in your `build.gradle` file:  
+```groovy
+/*
+ * Other stuff
+ */
+repositories {
+  /* 
+   * Other repositories
+   */
+  maven {
+    url "https://cursemaven.com"
+    content {
+      includeGroup "curse.maven"
+    }
+  }
+}
+dependencies {
+  /* 
+   * Other dependencies
+   */
+  implementation fg.deobf("curse.maven:soulfired-662413:xxxxxxx") // Soul Fire'd dependency, "xxxxxxx" should be replaced with the file ID of the version you need
+}
+```
+Finally, if you're on Forge remember to add the following to your `mods.toml`:
+```toml
+[[dependencies.modid]]
+    modId="soulfired"
+    mandatory=true # Set it to false if Soul Fire'd should be an optional dependency
+    versionRange="[3.0.0.0,)" # As the time of writing, 3.0.0.0 is the latest version
+    ordering="NONE"
+    side="BOTH"
+```
+If you're on Fabric, add instead the following to your `fabric.mod.json`:
+```json
+  "depends": {
+    "fabricloader": ">=loader_version",
+    "fabric": "*",
+    "minecraft": "minecraft_version",
+    "soulfired": "^3.0.0.0"
+    "java": ">=17"
+  }
+```
+Alternatively, if Soul Fire'd should be an optional dependency, add:
+```json
+  "depends": {
+    "fabricloader": ">=loader_version",
+    "fabric": "*",
+    "minecraft": "minecraft_version",
+    "java": ">=17"
+  },
+  "suggests": {
+    "soulfired": "^3.0.0.0"
+  }
+```
+## Fire Type
+A **Fire Type** is an identifier used to uniquely identify any modded Fire within the API.  
+It consists of two parts: a **Mod Id** and a **Fire Id**.  
+The Mod Id should be the id of the mod owning the registered fire, while the Fire Id can be chosen freely.  
+Keep in mind that the class used to represent a Fire Type is Minecraft's `ResourceLocation` (on Forge, `Identifier` on Fabric), so both the Mod Id and the Fire Id need to comply to the rules of that class.
 
-## Fire Id
-A Fire Id is a string used to uniquely identify your modded Fire within the API.  
-For this reason you should choose something very unique and representative of your fire.  
-Uniqueness aside, there's only 1 rule every Fire Id needs to follow: to not be `null` or blank.
+There are only 2 reserved Fire Types, the ones for Minecraft Vanilla fire, `DEFAULT_FIRE_TYPE`, and Soul Fire, `SOUL_FIRE_TYPE`.  
 
-The only 2 reserved Fire Ids are `""` for normal fire (which is the only exception to the above mentioned rule) and `"soul"` for soul fire.  
-Any invalid Id will be treated as if it represents normal fire.
-
-If you ever need to reference the Ids of normal fire and soul fire it's strongly recommended to use `FireManager.BASE_FIRE_ID` and `FireManager.SOUL_FIRE_ID`.
+Of course there can't be any two fires sharing the same Fire Type, as only the first one associated with that Fire Type would be registered, while the next one(s) would log and error instead.
 
 ## Assets and project structure
 Vanilla fires, aka normal fire and soul fire, use 2 different sprite animations to render.  
@@ -37,7 +90,7 @@ After this you need, under `assets/modid/blockstates/` in your fire blockstate J
 For example here's how Minecraft does it for soul fire: [soul_fire_blockstate.zip](https://github.com/Nyphet/soul-fire-d/files/9478003/soul_fire_blockstate.zip)
 
 ## Enchantments localization
-The API automatically adds Fire Aspect and Flame enchantments for each custom fire registered.  
+The API, by default, automatically adds Fire Aspect and Flame enchantments for each custom fire registered.  
 Although both registering your fire and tweaking/disabling enchantments is covered in other sections, if you wish to make use of the automatically generated enchantments another step needs to be done: adding translations for them.  
 Luckily this is very simple, just put under `assets/modid/lang/` a JSON file named `us_us.json` with the following entries:
 ```json
