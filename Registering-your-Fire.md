@@ -72,19 +72,19 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
 - `setFireAspectConfig(Function<FireAspectBuilder, FireAspectBuilder>)`  
   _Related property: `Fire#fireAspect`, `FireTypedFireAspectEnchantment` (fire aspect) for the fire_  
   Sets the Fire Aspect enchantment configuration to use to build the enchantment, defaults to the default configuration.  
-  See []() for details on how to tweak the enchantment configuration.
+  See [Tweaking enchantments](#tweaking-enchantments) for details on how to tweak the enchantment configuration.
 - `removeFireAspect()`  
   _Related property: `Fire#fireAspect`, `FireTypedFireAspectEnchantment` (fire aspect) for the fire_  
   Prevents the generation of the Fire Aspect enchantment for the fire, to be used if you never want the enchantment to exist.  
-  If you wish instead to make the enchantment available depending on your mod configuration, see []().
+  If you wish instead to make the enchantment available depending on your mod configuration, see [Tweaking enchantments](#tweaking-enchantments).
 - `setFlameConfig(Function<FlameBuilder, FlameBuilder>)`  
   _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire_  
   Sets the Flame enchantment configuration to use to build the enchantment, defaults to the default configuration.  
-  See []() for details on how to tweak the enchantment configuration.
+  See [Tweaking enchantments](#tweaking-enchantments) for details on how to tweak the enchantment configuration.
 - `removeFlame()`  
   _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire_  
   Prevents the generation of the Flame enchantment for the fire, to be used if you never want the enchantment to exist.  
-  If you wish instead to make the enchantment available depending on your mod configuration, see []().
+  If you wish instead to make the enchantment available depending on your mod configuration, see [Tweaking enchantments](#tweaking-enchantments).
 - `reset(ResourceLocation) / reset(String, String) / reset(String)`  
   Resets all values cached in the `FireBuilder` to their default.  
   The `reset(String)` overload will not reset the Mod Id, useful if you need to register multiple fires of the same mod.
