@@ -56,7 +56,7 @@ Alternatively, if Soul Fire'd should be an optional dependency, add:
     "soulfired": "^3.0.1.0"
   }
 ```
-If you're using Soul Fire'd for 1.16.5, change the java version in `fabric.mod.json` to "java": ">=8".
+If you're using Soul Fire'd for 1.16.5, change the java version in `fabric.mod.json` to `"java": ">=8"`.
 
 ## Fire Type
 A **Fire Type** is an identifier used to uniquely identify any modded Fire within the API.  
