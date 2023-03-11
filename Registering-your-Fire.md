@@ -106,7 +106,7 @@ To instead tweak the configuration of an enchantment you need to call its set co
 ```
 This way whether the enchantments are enabled depends on the value read from the mod configuration. Another example may be calling `FireEnchantmentBuilder#setRarity(Rarity)` to change the rarity of the enchantment.  
 Each `FireEnchantmentBuilder` method has an overload that instead of taking directly the value, it takes a `Supplier` of that value, this to allow a dynamic   
-The only exceptions to this are `FireEnchantmentBuilder#setEnabled(Supplier<Boolean>)` and `FireEnchantmentBuilder#setCompatibility(Function<Enchantment, Boolean>)` that only have the mentioned signatures.
+The only exceptions to this are `FireEnchantmentBuilder#setEnabled(Supplier<Boolean>)`, `FireEnchantmentBuilder#setCompatibility(Function<Enchantment, Boolean>)` and `FireEnchantmentBuilder#setRarity(Rarity)` that only have the mentioned signatures.
 
 ## Client sided API
 For Server side compatibility there's a part of the API that's only for the Client side. As such it must **never** be used Server side and if you really need to use it you need to check your current environment to avoid crashes.  
