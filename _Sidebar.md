@@ -1,7 +1,7 @@
 ## [Home](https://github.com/Nyphet/soul-fire-d/wiki)
 ## [Setup](https://github.com/Nyphet/soul-fire-d/wiki/Setup)
 * [Adding Soul Fire'd as a dependency](https://github.com/Nyphet/soul-fire-d/wiki/Setup#adding-soul-fired-as-a-dependency)
-* [Fire Id](https://github.com/Nyphet/soul-fire-d/wiki/Setup#fire-id)
+* [Fire Type](https://github.com/Nyphet/soul-fire-d/wiki/Setup#fire-type)
 * [Assets and project structure](https://github.com/Nyphet/soul-fire-d/wiki/Setup#assets-and-project-structure)
 * [Registering your block](https://github.com/Nyphet/soul-fire-d/wiki/Setup#registering-your-block)
 * [Enchantments localization](https://github.com/Nyphet/soul-fire-d/wiki/Setup#enchantments-localization)
@@ -16,3 +16,4 @@
 * [Set on fire](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#set-on-fire)
 * [Clear fire](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#clear-fire)
 * [Hurting and healing](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#hurting-and-healing)
+* [Handling NBTs](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#handling-nbts)
