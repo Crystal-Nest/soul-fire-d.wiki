@@ -30,7 +30,7 @@ Finally, if you're on Forge remember to add the following to your `mods.toml`:
 [[dependencies.modid]]
     modId="soulfired"
     mandatory=true # Set it to false if Soul Fire'd should be an optional dependency
-    versionRange="[3.1.0.0,)" # As the time of writing, 3.1.0.0 is the latest version
+    versionRange="[3.0.1.0,)" # As the time of writing, 3.0.1.0 is the latest version
     ordering="NONE"
     side="BOTH"
 ```
@@ -40,7 +40,7 @@ If you're on Fabric, add instead the following to your `fabric.mod.json`:
     "fabricloader": ">=loader_version",
     "fabric": "*",
     "minecraft": "minecraft_version",
-    "soulfired": "^3.1.0.0"
+    "soulfired": "^3.0.1.0"
     "java": ">=17"
   }
 ```
@@ -53,9 +53,11 @@ Alternatively, if Soul Fire'd should be an optional dependency, add:
     "java": ">=17"
   },
   "suggests": {
-    "soulfired": "^3.1.0.0"
+    "soulfired": "^3.0.1.0"
   }
 ```
+If you're using Soul Fire'd for 1.16.5, change the java version in `fabric.mod.json` to "java": ">=8".
+
 ## Fire Type
 A **Fire Type** is an identifier used to uniquely identify any modded Fire within the API.  
 It consists of two parts: a **Mod Id** and a **Fire Id**.  
