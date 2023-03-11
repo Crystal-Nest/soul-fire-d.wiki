@@ -5,80 +5,74 @@ Let's break down in small steps how registering is done:
 1. Creating a `Fire`:  
    A `Fire` instance is nothing more than a representation of your fire within the API. You need to register one to make the API aware of your fire and handle its behaviors.
 2. Getting a `FireBuilder`:  
-   To create a `Fire` instance you need a `FireBuilder`. To get one simply call `FireManager.fireBuilder()`.
+   To create a `Fire` instance you need a `FireBuilder`.  
+   To get one simply call `FireManager#fireBuilder()` and pass your Fire Type (either a `ResourceLocation`/`Identifier` or your Mod Id and Fire Id).
 3. Tweaking the `Fire`:  
-   Only 2 properties are **required**: your Mod Id and your [Fire Id](https://github.com/Nyphet/soul-fire-d/wiki/Setup#fire-id).  
-   However, most likely you want to change some other properties from their default value, for example the damage and the source block. More on this below.
+   The `Fire` about to be built will be constructed using the Fire Type provided to the `FireBuilder` during initialization or reset.  
+   However you may want to change some other properties from their default value, for example the damage. More on this below.
 4. Building the `Fire`:  
-   It's as simple as calling `build()`.
+   It's as simple as calling `FireBuilder#build()`.
 5. Registering the `Fire`:  
-   Once you have built your `Fire` instance, pass it as parameter to `FireManager.registerFire(Fire)`.
+   Once you have built your `Fire` instance, pass it as parameter to `FireManager#registerFire(Fire)`.
 
 For example, here's how Soul Fire is registered using the API:
 ```java
 // Inside Soul Fire'd mod class
-public SoulFiredLoader() {
-    FireManager.registerFire(
-      FireManager.fireBuilder()
-        .setModId(MODID)
-        .setId(FireManager.SOUL_FIRE_ID)
-        .setDamage(2)
-        .setSourceBlock(Blocks.SOUL_FIRE)
-      .build()
-    );
-  }
+FireManager.registerFire(
+  FireManager.fireBuilder(FireManager.SOUL_FIRE_TYPE)
+    .setDamage(2)
+    .setFireAspectConfig(builder -> builder.setEnabled(SoulFiredConfig::getEnableSoulFireAspect))
+    .setFlameConfig(builder -> builder.setEnabled(SoulFiredConfig::getEnableSoulFlame))
+  .build()
+);
 ```
-It's also possible, and suggested, to save and reuse a single `FireBuilder` instance if you have to register multiple fires. `FireBuilder.reset()` can be used to reset each value to its default, but you can also just change the Fire Id and reuse other values.  
-It's important to note that attempting to build a `Fire` before setting both Mod Id and Fire Id will **throw**.  
+It's also possible, and suggested, to save and reuse a single `FireBuilder` instance if you have to register multiple fires. `FireBuilder#reset()` can be used to reset each value to its default. If you use the `FireBuilder#reset(String)` overload the Mod Id will not be reset.  
 Trying to register multiple Fires with the same Fire Id won't throw, but only the first `Fire` will be registered and an error will be logged for the other ones.
 
 The damage value can even be negative, in which case it will **heal** instead of **hurting**. More on this below.
 
 ## Building a Fire
-Here's a description of each `FireBuilder` method, one by one with detailed explanation:
-- `setModId(String)`  
-  Sets the Mod Id, required.
-- `setId(String)`  
-  Sets the Fire Id, required.
+Here's a description of each `FireBuilder` method, one by one with detailed explanation and also a description of the related `Fire` property:
 - `setDamage(float)`  
+  _Related property: `Fire#damage`, fire damage per second._  
   Sets the damage, defaults to `1.0F`.  
-  The damage can be either positive or negative. If negative the Fire will harm while if positive the Fire will heal.  
-  What just said can change when applied to undead mobs such as zombies and skeleton as explained below.
+  The damage can be either positive or negative. If negative the Fire will harm, if positive it will heal.  
+  What just said can change when applied to undead mobs such as zombies and skeleton as explained below.  
 - `setInvertHealAndHarm(boolean)`  
+  _Related property: `Fire#invertHealAndHarm`, whether to invert harm and heal for mobs that have potion effects inverted (e.g. undeads)._  
   Sets the flag for inverting heal and harm for undeads, defaults to `false`.  
-  Determines whether to invert heal and harm for undeads.  
-  For example, if when set to `false` it harms mobs all the same, when set to `true` it will harm normal mobs and heal undeads like zombies and skeletons. Vice versa if when `false` it heals, when set to `true` it will heal normal mobs but harm undeads.
-- `setInFire(String)`  
-  Sets the `DamageSource` for when an entity is in or on a block providing fire, defaults to `DamageSource.IN_FIRE`.  
-  The only reason to change this from default is if you want a custom death message for your Fire, as the only parameter is the message id.
+  Determines whether to invert heal and harm for undeads: if when `false` it harms all entities the same, when `true` it will harm normal entities and heal undeads like zombies and skeletons. Vice versa if when `false` it heals, when `true` it will heal normal entities but harm undeads.
 - `setInFire()`  
-  Same as above, except the message id is generated from the Fire Id as `"in_" + id + "_fire"`.  
-  An `IllegalStateException` will be thrown if called before setting the Fire Id.
-- `setOnFire(String)`  
-  Sets the `DamageSource` for when an entity is burning, defaults to `DamageSource.ON_FIRE`.  
-  The only reason to change this from default is if you want a custom death message for your Fire, as the only parameter is the message id.
+  _Related property: `Fire#inFire`, `DamageSource` for when an entity is in or on a block providing fire._  
+  Sets the `inFire` `DamageSource`, defaults to normal fire `IN_FIRE` `DamageSource`.  
+  Creates a new `DamageSource` with the message id equal to `"in_fire_id_fire"`, where `fire_id` is the Fire Id.
 - `setOnFire()`  
-  Same as above, except the message id is generated from the Fire Id as `"on_" + id + "_fire"`.  
-  An `IllegalStateException` will be thrown if called before setting the Fire Id.
+  _Related property: `Fire#onFire`, `DamageSource` for when the entity is burning._  
+  Sets the `onFire` `DamageSource`, defaults to normal fire `ON_FIRE` `DamageSource`.  
+  Creates a new `DamageSource` with the message id equal to `"on_fire_id_fire"`, where `fire_id` is the Fire Id.
 - `setHurtSound(SoundEvent)`  
+  _Related property: `Fire#hurtSound`, sound to use when the player is taking fire damage._  
   Sets the hurt sound to play when a player is taking damage from the Fire, defaults to the hurt sound of normal fire.
-- `setSourceBlock(BlockState)`  
-  Sets the `BlockState` associated with the Fire, required.  
-  The `BlockState` is currently used only in Forge when the `RenderBlockScreenEffectEvent` is dispatched.  
-  Prefer the below method to this one.
-- `setSourceBlock(Block)`  
-  Sets the `BlockState` to the default BlockState of the given `Block`, required.
-  Same as above, but preferred.
-- `setFireAspect(Enchantment)`  
-  Sets the Fire Aspect Enchantment for the Fire, defaults to a new `FireTypedAspectEnchantment`.  
-  The Enchantment **must** implement the `FireTyped` interface otherwise it will not be set.  
-  More on this below.
-- `setFlame(Enchantment)`  
-  Sets the Flame Enchantment for the Fire, defaults to a new `FireTypedAspectEnchantment`.  
-  The Enchantment **must** implement the `FireTyped` interface otherwise it will not be set.  
-  More on this below.
-- `reset()`  
-  Resets all values cached in the `FireBuilder` to their default or to `null`.  
+- `setSource(ResourceLocation)`  
+  _Related property: `Fire#source`, fire block considered as the source for the `Fire`._  
+  
+- removeSource()
+  
+- setCampfire(ResourceLocation)
+  _Related property: `Fire#campfire`, campfire associated with the `Fire`._  
+  
+- removeCampfire()
+  
+- setFireAspectConfig(Function<FireAspectBuilder, FireAspectBuilder>)
+  
+- removeFireAspect()
+  
+- setFlameConfig(Function<FlameBuilder, FlameBuilder>)
+  
+- removeFlame()
+  
+- `reset(ResourceLocation) / reset(String, String) / reset(String)`  
+  Resets all values cached in the `FireBuilder` to their default.  
 - `build()`  
   Returns a new `Fire` instance.  
   If either Fire Id or Mod Id are not valid the method will throw an `IllegalStateException`.
