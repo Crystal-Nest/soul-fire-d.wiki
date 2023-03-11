@@ -62,7 +62,7 @@ It consists of two parts: a **Mod Id** and a **Fire Id**.
 The Mod Id should be the id of the mod owning the registered fire, while the Fire Id can be chosen freely.  
 Keep in mind that the class used to represent a Fire Type is Minecraft's `ResourceLocation` (on Forge, `Identifier` on Fabric), so both the Mod Id and the Fire Id need to comply to the rules of that class.
 
-There are only 2 reserved Fire Types, the ones for Minecraft Vanilla fire, `DEFAULT_FIRE_TYPE`, and Soul Fire, `SOUL_FIRE_TYPE`.  
+There are only 2 reserved Fire Types: the ones for Minecraft Vanilla fire, `DEFAULT_FIRE_TYPE`, and Soul Fire, `SOUL_FIRE_TYPE`.  
 
 Of course there can't be any two fires sharing the same Fire Type, as only the first one associated with that Fire Type would be registered, while the next one(s) would log and error instead.
 
