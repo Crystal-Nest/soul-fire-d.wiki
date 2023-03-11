@@ -55,34 +55,48 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
   Sets the hurt sound to play when a player is taking damage from the Fire, defaults to the hurt sound of normal fire.
 - `setSource(ResourceLocation)`  
   _Related property: `Fire#source`, fire block considered as the source for the `Fire`._  
-  
-- removeSource()
-  
-- setCampfire(ResourceLocation)
+  Sets the `ResourceLocation`/`Identifier `for the fire block source, defaults to `"mod_id:fire_id_fire"`, where `mod_id` and `fire_id` are the Mod Id and Fire Id.  
+  This is used to make sure that the source block will set entities on the correct kind of fire.  
+  The default value is recommended unless you're registering another mod fire.
+- `removeSource()`  
+  _Related property: `Fire#source`, fire block considered as the source for the `Fire`._  
+  Removes the association with the source block. To be used if your fire shouldn't have any source block associated.
+- `setCampfire(ResourceLocation)`  
   _Related property: `Fire#campfire`, campfire associated with the `Fire`._  
-  
-- removeCampfire()
-  
-- setFireAspectConfig(Function<FireAspectBuilder, FireAspectBuilder>)
-  
-- removeFireAspect()
-  
-- setFlameConfig(Function<FlameBuilder, FlameBuilder>)
-  
-- removeFlame()
-  
+  Sets the `ResourceLocation`/`Identifier `for the associated campfire, defaults to `"mod_id:fire_id_campfire"`, where `mod_id` and `fire_id` are the Mod Id and Fire Id.  
+  This is used to make sure that the campfire will damage entities referring to the correct kind of fire.  
+  The default value is recommended unless you're registering another mod fire.
+- `removeCampfire()`  
+  _Related property: `Fire#campfire`, campfire associated with the `Fire`._  
+  Removes the association with the campfire. To be used if your fire shouldn't have any campfire associated.
+- `setFireAspectConfig(Function<FireAspectBuilder, FireAspectBuilder>)`  
+  _Related property: `Fire#fireAspect`, `FireTypedFireAspectEnchantment` (fire aspect) for the fire_  
+  Sets the Fire Aspect enchantment configuration to use to build the enchantment, defaults to the default configuration.  
+  See []() for details on how to tweak the enchantment configuration.
+- `removeFireAspect()`  
+  _Related property: `Fire#fireAspect`, `FireTypedFireAspectEnchantment` (fire aspect) for the fire_  
+  Prevents the generation of the Fire Aspect enchantment for the fire, to be used if you never want the enchantment to exist.  
+  If you wish instead to make the enchantment available depending on your mod configuration, see []().
+- `setFlameConfig(Function<FlameBuilder, FlameBuilder>)`  
+  _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire_  
+  Sets the Flame enchantment configuration to use to build the enchantment, defaults to the default configuration.  
+  See []() for details on how to tweak the enchantment configuration.
+- `removeFlame()`  
+  _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire_  
+  Prevents the generation of the Flame enchantment for the fire, to be used if you never want the enchantment to exist.  
+  If you wish instead to make the enchantment available depending on your mod configuration, see []().
 - `reset(ResourceLocation) / reset(String, String) / reset(String)`  
   Resets all values cached in the `FireBuilder` to their default.  
+  The `reset(String)` overload will not reset the Mod Id, useful if you need to register multiple fires of the same mod.
 - `build()`  
   Returns a new `Fire` instance.  
-  If either Fire Id or Mod Id are not valid the method will throw an `IllegalStateException`.
 
 ## Registering another mod's fire
 Once registering is done, everything is set for the Fire to work properly.  
 This means you can also register another mod's fire and it will work!  
 However you need to make sure the [Setup](https://github.com/Nyphet/soul-fire-d/wiki/Setup) is thoroughly followed, eventually adding the missing translations for enchantments or a texture pack to setup the fire sprites correctly.
 
-## Overriding enchantments
+## Tweaking enchantments
 For each registered Fire a pair of enchantments needs to be created for consistency.  
 Fire Aspect and Flame will be created by default both with the following characteristics: very rare, not only treasure, tradeable, discoverable and not a curse.  
 If you wish to change these characteristics you can use `setFireAspect(Enchantment)` and `setFlame(Enchantment)` passing respectively a new `FireTypedAspectEnchantment` and a new `FireTypedArrowEnchantment` with the flags tweaked.  
