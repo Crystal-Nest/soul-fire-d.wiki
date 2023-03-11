@@ -9,7 +9,7 @@
 * [Registering](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#registering)
 * [Building a Fire](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#building-a-fire)
 * [Registering another mod's fire](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#registering-another-mods-fire)
-* [Overriding enchantments](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#overriding-enchantments)
+* [Tweaking enchantments](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#tweaking-enchantments)
 * [Client sided API](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#client-sided-api)
 ## [Using the API](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API)
 * [Fire Manager](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#fire-manager)
