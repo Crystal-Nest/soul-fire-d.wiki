@@ -85,7 +85,7 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
   _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire_  
   Prevents the generation of the Flame enchantment for the fire, to be used if you never want the enchantment to exist.  
   If you wish instead to make the enchantment available depending on your mod configuration, see [Tweaking enchantments](#tweaking-enchantments).
-- `reset(ResourceLocation) / reset(String, String) / reset(String)`  
+- `reset(ResourceLocation)` / `reset(String, String)` / `reset(String)`  
   Resets all values cached in the `FireBuilder` to their default.  
   The `reset(String)` overload will not reset the Mod Id, useful if you need to register multiple fires of the same mod.
 - `build()`  
