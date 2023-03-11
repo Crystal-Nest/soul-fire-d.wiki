@@ -8,6 +8,3 @@ Furthermore the following 2 points are **not** covered but assumed completed:
 2. (Optional) You have setup your own logic for world generation of your custom Fire block.
 
 Use the side navbar to navigate between topics and enjoy!
-
-# DISCLAIMER:
-### _**Currently the wiki refers to an older version of the mod, please wait until it is updated for the latest version**_
