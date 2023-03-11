@@ -97,10 +97,16 @@ This means you can also register another mod's fire and it will work!
 However you need to make sure the [Setup](https://github.com/Nyphet/soul-fire-d/wiki/Setup) is thoroughly followed, eventually adding the missing translations for enchantments or a texture pack to setup the fire sprites correctly.
 
 ## Tweaking enchantments
-For each registered Fire a pair of enchantments needs to be created for consistency.  
-Fire Aspect and Flame will be created by default both with the following characteristics: very rare, not only treasure, tradeable, discoverable and not a curse.  
-If you wish to change these characteristics you can use `setFireAspect(Enchantment)` and `setFlame(Enchantment)` passing respectively a new `FireTypedAspectEnchantment` and a new `FireTypedArrowEnchantment` with the flags tweaked.  
-If you want more fine grained control over your enchantments you can extend both classes previously mentioned and override the behaviors you wish to change.  
+Each registered `Fire` comes by default with its own Fire Aspect and Flame enchantments, each with its own configuration.  
+To remove altogether an enchantment, just call its remove method when building your `Fire`.  
+To instead tweak the configuration of an enchantment you need to call its set config method when building your `Fire` and using the provided `FireEnchantmentBuilder` instance to change what you'd like to change. For example, when registering Soul Fire I do:
+```java
+.setFireAspectConfig(builder -> builder.setEnabled(SoulFiredConfig::getEnableSoulFireAspect))
+.setFlameConfig(builder -> builder.setEnabled(SoulFiredConfig::getEnableSoulFlame))
+```
+This way whether the enchantments are enabled depends on the value read from the mod configuration. Another example may be calling `FireEnchantmentBuilder#setRarity(Rarity)` to change the rarity of the enchantment.  
+Each `FireEnchantmentBuilder` method has an overload that instead of taking directly the value, it takes a `Supplier` of that value, this to allow a dynamic   
+The only exceptions to this are `FireEnchantmentBuilder#setEnabled(Supplier<Boolean>)` and `FireEnchantmentBuilder#setCompatibility(Function<Enchantment, Boolean>)` that only have the mentioned signatures.
 
 ## Client sided API
 For Server side compatibility there's a part of the API that's only for the Client side. As such it must **never** be used Server side and if you really need to use it you need to check your current environment to avoid crashes.  
