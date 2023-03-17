@@ -18,3 +18,6 @@
 * [Hurting and healing](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#hurting-and-healing)
 * [Handling NBTs](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#handling-nbts)
 ## [Changes since 1.19.4](https://github.com/Nyphet/soul-fire-d/wiki/Changes-since-1.19.4)
+* [Minecraft DamageSource](https://github.com/Nyphet/soul-fire-d/wiki/Changes-since-1.19.4#minecraft-damagesource)
+* [In Fire, On Fire and Hurt Sound](https://github.com/Nyphet/soul-fire-d/wiki/Changes-since-1.19.4#in-fire-on-fire-and-hurt-sound)
+* [FireManager](https://github.com/Nyphet/soul-fire-d/wiki/Changes-since-1.19.4#firemanager)
