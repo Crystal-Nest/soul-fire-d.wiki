@@ -17,4 +17,4 @@
 * [Clear fire](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#clear-fire)
 * [Hurting and healing](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#hurting-and-healing)
 * [Handling NBTs](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#handling-nbts)
-## [1.19.4 Changes](https://github.com/Nyphet/soul-fire-d/wiki/1.19.4-Changes)
+## [Changes since 1.19.4](https://github.com/Nyphet/soul-fire-d/wiki/Changes-since-1.19.4)
