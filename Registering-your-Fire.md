@@ -45,11 +45,11 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
 - `setInFire()`  
   _Related property: `Fire#inFire`, `DamageSource` for when an entity is in or on a block providing fire._  
   Sets the `inFire` `DamageSource`, defaults to normal fire `IN_FIRE` `DamageSource`.  
-  Creates a new `DamageSource` with the message id equal to `"in_fire_id_fire"`, where `fire_id` is the Fire Id.
+  Creates a new `DamageSource` with the message id equal to `"in_mod_id_fire_id_fire"`, where `mod_id` is the Mod Id and `fire_id` is the Fire Id.
 - `setOnFire()`  
   _Related property: `Fire#onFire`, `DamageSource` for when the entity is burning._  
   Sets the `onFire` `DamageSource`, defaults to normal fire `ON_FIRE` `DamageSource`.  
-  Creates a new `DamageSource` with the message id equal to `"on_fire_id_fire"`, where `fire_id` is the Fire Id.
+  Creates a new `DamageSource` with the message id equal to `"on_mod_id_fire_id_fire"`, where `mod_id` is the Mod Id and `fire_id` is the Fire Id.
 - `setHurtSound(SoundEvent)`  
   _Related property: `Fire#hurtSound`, sound to use when the player is taking fire damage._  
   Sets the hurt sound to play when a player is taking damage from the Fire, defaults to the hurt sound of normal fire.
