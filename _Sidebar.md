@@ -11,6 +11,7 @@
 * [Registering another mod's fire](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#registering-another-mods-fire)
 * [Tweaking enchantments](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#tweaking-enchantments)
 * [Client sided API](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#client-sided-api)
+## [Data Driven Fires](https://github.com/Nyphet/soul-fire-d/wiki/Data-Driven-Fires)
 ## [Using the API](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API)
 * [Fire Manager](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#fire-manager)
 * [Set on fire](https://github.com/Nyphet/soul-fire-d/wiki/Using-the-API#set-on-fire)
