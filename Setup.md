@@ -30,7 +30,7 @@ Finally, if you're on Forge remember to add the following to your `mods.toml`:
 [[dependencies.modid]]
     modId="soulfired"
     mandatory=true # Set it to false if Soul Fire'd should be an optional dependency
-    versionRange="[3.1.0.0,)" # As the time of writing, 3.1.0.0 is the latest version (4.0.0.0 for 1.19.4)
+    versionRange="[3.1.0.0,)" # As the time of writing, 3.1.0.0 is the latest version
     ordering="NONE"
     side="BOTH"
 ```
