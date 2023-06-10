@@ -1,1 +1,1 @@
-Stay tuned! This feature will come in v4.0.0.0!
+Stay tuned! This feature will come in v3.2.0.0!
