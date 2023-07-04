@@ -11,6 +11,8 @@ Here a couple of useful methods are seen in more depth:
   If they are not valid, returns `FireManager#DEFAULT_FIRE_TYPE` (Fire Type of normal fire).  
   Does check if there's a `Fire` registered with the provided values.
 
+Finally there is also a method to unregister a previously registered `Fire`. However this **MUST NEVER** be used under any circumstance, it is deprecated and for internal use only.
+
 ## Set on fire
 All base cases are handled by this mod once a Fire is registered, for example you don't have to worry about setting an entity on fire when it goes into your fire source block.  
 However you may wish to set on a specific kind of fire a certain entity in a different situation from the base ones, for example with [Torch hit!](https://github.com/Nyphet/torch-hit) torch hits represent a new use case where handling setting on fire is needed.  
