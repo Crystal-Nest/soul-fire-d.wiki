@@ -1,7 +1,7 @@
 Welcome to the _soul-fire-d_ wiki!
 
 This wiki aims to provide full knowledge on how to use the provided API.  
-It refers to version **3.1.0.0**.
+It refers to version **3.2.0.0**.
 
 Knowledge of Java and the Minecraft modding environment of your choice (Fabric or Forge) is required.  
 Furthermore the following 2 points are **not** covered but assumed completed:
