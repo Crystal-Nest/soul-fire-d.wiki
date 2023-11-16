@@ -107,7 +107,8 @@ To instead tweak the configuration of an enchantment you need to call its set co
 This way whether the enchantments are enabled depends on the value read from the mod configuration. Another example may be calling `FireEnchantmentBuilder#setRarity(Rarity)` to change the rarity of the enchantment.  
 Each `FireEnchantmentBuilder` method has an overload that instead of taking directly the value, it takes a `Supplier` of that value, this to allow a dynamic configuration for enchantments.   
 The only exceptions to this are `FireEnchantmentBuilder#setEnabled(Supplier<Boolean>)`, `FireEnchantmentBuilder#setCompatibility(Function<Enchantment, Boolean>)` and `FireEnchantmentBuilder#setRarity(Rarity)` that only have the mentioned signatures.  
-Since version **3.2.1.0**, it is possible to tweak the applied flame duration too by setting the duration property when building the enchantment. Like most other properties, it can either take a supplier (actually a `TriFunction` giving access to the attacker, target, and default duration) or a raw value. It defaults to Vanilla Fire Aspect and Flame durations.
+Since version **3.2.1.0**, it is possible to tweak the applied flame duration too by setting the duration property when building the enchantment. Like most other properties, it can either take a supplier (actually a `TriFunction` giving access to the attacker, target, and default duration) or a raw value. It defaults to Vanilla Fire Aspect and Flame durations.  
+If you need the enchantment level when calculating the duration for a Fire Aspect, you can just divide by 4 the default duration.
 
 ## Client sided API
 For Server side compatibility there's a part of the API that's only for the Client side. As such it must **never** be used Server side and if you really need to use it you need to check your current environment to avoid crashes.  
