@@ -31,7 +31,7 @@ dependencies {
   api "curse.maven:soulfired-662413:xxxxxxx"
 }
 ```
-Finally, if you're on Forge remember to add the following to your `mods.toml`:
+Finally, if you're on Forge/NeoForge remember to add the following to your `mods.toml`:
 ```toml
 [[dependencies.modid]]
     modId="soulfired"
