@@ -41,22 +41,16 @@ Finally, if you're on Forge/NeoForge remember to add the following to your `mods
     side="BOTH"
 ```
 If you're on Fabric, add instead the following to your `fabric.mod.json`:
-```json
+```jsonc
   "depends": {
-    "fabricloader": ">=loader_version",
-    "fabric": "*",
-    "minecraft": "minecraft_version",
+    // Other properties
     "soulfired": "^3.1.0.0"
-    "java": ">=17"
   }
 ```
 Alternatively, if Soul Fire'd should be an optional dependency, add:
-```json
+```jsonc
   "depends": {
-    "fabricloader": ">=loader_version",
-    "fabric": "*",
-    "minecraft": "minecraft_version",
-    "java": ">=17"
+    // Other properties
   },
   "suggests": {
     "soulfired": "^3.1.0.0"
