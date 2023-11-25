@@ -22,7 +22,13 @@ dependencies {
   /* 
    * Other dependencies
    */
-  implementation fg.deobf("curse.maven:soulfired-662413:xxxxxxx") // Soul Fire'd dependency, "xxxxxxx" should be replaced with the file ID of the version you need
+  // Soul Fire'd dependency for different loaders, replace "xxxxxxx" with the file ID of the version you need.
+  // Use this on Forge:
+  implementation fg.deobf("curse.maven:soulfired-662413:xxxxxxx") 
+  // Use this on Fabric:
+  modImplementation "curse.maven:soulfired-662413:xxxxxxx"
+  // Use this on NeoForge:
+  api "curse.maven:soulfired-662413:xxxxxxx"
 }
 ```
 Finally, if you're on Forge remember to add the following to your `mods.toml`:
