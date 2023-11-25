@@ -44,7 +44,7 @@ If you're on Fabric, add instead the following to your `fabric.mod.json`:
 ```jsonc
   "depends": {
     // Other properties
-    "soulfired": "^3.1.0.0"
+    "soulfired": "^3.2.1.0"
   }
 ```
 Alternatively, if Soul Fire'd should be an optional dependency, add:
@@ -53,10 +53,9 @@ Alternatively, if Soul Fire'd should be an optional dependency, add:
     // Other properties
   },
   "suggests": {
-    "soulfired": "^3.1.0.0"
+    "soulfired": "^3.2.1.0"
   }
 ```
-If you're using Soul Fire'd for 1.16.5, change the java version in `fabric.mod.json` to `"java": ">=8"`.
 
 ## Fire Type
 A **Fire Type** is an identifier used to uniquely identify any modded Fire within the API.  
