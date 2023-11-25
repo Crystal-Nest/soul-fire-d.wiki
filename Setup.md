@@ -36,7 +36,7 @@ Finally, if you're on Forge/NeoForge remember to add the following to your `mods
 [[dependencies.modid]]
     modId="soulfired"
     mandatory=true # Set it to false if Soul Fire'd should be an optional dependency
-    versionRange="[3.1.0.0,)" # As the time of writing, 3.1.0.0 is the latest version
+    versionRange="[3.2.1.0,)" # As the time of writing, 3.2.1.0 is the latest version
     ordering="NONE"
     side="BOTH"
 ```
