@@ -1,6 +1,6 @@
 Before jumping to using the API a few basic steps are required to make it work properly.  
 
-## Adding Soul Fire'd as a dependency
+## Add as a dependency
 Soul Fire'd mod files are hosted by CurseForge, so to add it as a dependency you can follow the tutorial on [CurseMaven](https://www.cursemaven.com/).  
 In short, here's an example of the code to put in your `build.gradle` file:  
 ```groovy
