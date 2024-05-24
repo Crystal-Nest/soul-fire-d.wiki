@@ -36,7 +36,7 @@ Here's a description of each `FireBuilder` method, one by one with detailed expl
 - `setDamage(float)`  
   _Related property: `Fire#damage`, fire damage per second._  
   Sets the damage, defaults to `1.0F`.  
-  The damage can be either positive or negative. If negative the Fire will harm, if positive it will heal.  
+  The damage can be either positive or negative. If positive the Fire will harm, if negative it will heal.  
   What just said can change when applied to undead mobs such as zombies and skeleton as explained below.  
 - `setInvertHealAndHarm(boolean)`  
   _Related property: `Fire#invertHealAndHarm`, whether to invert harm and heal for mobs that have potion effects inverted (e.g. undeads)._  
