@@ -1,11 +1,11 @@
 Welcome to the _soul-fire-d_ wiki!
 
-This wiki aims to provide full knowledge on how to use the provided API.  
-It refers to version **3.2.1.0**.
+**Soul Fire'd** is a mod designed to create a comprehensive ecosystem centered around fire-related elements.  
+It offers a complete, user-friendly API that allows other modders to develop custom fires and related features.  
+The mod itself uses its own API to implement coherent behavior to Soul Fire.
 
-Knowledge of Java and the Minecraft modding environment of your choice (Fabric or Forge) is required.  
-Furthermore the following 2 points are **not** covered but assumed completed:
-1. You already created and registered your custom Fire block (_Optional if creating an addon/datapack for another mod_).
-2. You have setup your own logic for world generation of your custom Fire block (_Optional_).
+This Wiki is current as of version 4.0.0.  
+A working knowledge of Java and various mod loaders is required.  
+The API is thoroughly documented with extensive Javadoc throughout the code.
 
-Use the side navbar to navigate between topics and enjoy!
+If you have any questions, feel free to open an [issue](https://github.com/Crystal-Nest/cobweb/issues/new?assignees=Crystal-Spider&labels=question%2Cmedium+priority&projects=&template=information_request.yml) or join our [Discord](https://discord.gg/BP6EdBfAmt)!
