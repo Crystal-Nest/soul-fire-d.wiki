@@ -4,14 +4,20 @@ Since Soul Fire'd is built on a MultiLoader environment, you can depend on it re
 
 ###### Note: if you're not using a MultiLoader environment, the root `build.gradle` and the loader-specific `build.gradle` are the same, and you don't need Soul Fire'd common module.
 
-### Crystal Nest Maven repository
+### Add required Maven repositories
 
-In your root `build.gradle` add the following repository:
+In your root `build.gradle` add the following repositories:
 ```groovy
 repositories {
+  // Crystal Nest repository where Soul Fire'd is hosted.
   maven {
     name = "Crystal Nest"
     url = "https://maven.crystalnest.it"
+  }
+  // Fuzs repository where Soul Fire'd required dependency FCAP is hosted.
+  maven {
+    name = "Fuzs Mod Resources"
+    url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
   }
 }
 ```
@@ -65,6 +71,8 @@ dependencies {
   In your forge `build.gradle` add the following dependency:
   ```groovy
   dependencies {
+    // Forge deobfuscation strips dependencies, so you need to import Cobweb too. If needed, add the version property and set it to 1.0.0
+    implementation fg.deobf("it.crystalnest:cobweb-forge:${minecraft_version}-${cobweb_version}")
     implementation fg.deobf("it.crystalnest:soul-fire-d-forge:${minecraft_version}-${soul_fire_d_version}")
   }
   ```
@@ -85,6 +93,12 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
     "soul_fire_d": "^${soul_fire_d_version}"
   }
   ```
+  Otherwise, if Soul Fire'd is not strictly required, add this instead:
+  ```json
+  "suggests": {
+    "soul_fire_d": "^${soul_fire_d_version}"
+  }
+  ```
 </details>
 
 <details> 
@@ -94,7 +108,7 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
   ```toml
   [[dependencies.${mod_id}]]
     modId = "soul_fire_d"
-    type = "required"
+    type = "required" # Change this to "optional" if Soul Fire'd is not required.
     versionRange = "[${soul_fire_d_version},)"
     ordering = "NONE"
     side = "BOTH"
@@ -108,7 +122,7 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
   ```toml
   [[dependencies.${mod_id}]]
     modId = "soul_fire_d"
-    mandatory = true
+    mandatory = true # Change this to false if Soul Fire'd is not required.
     versionRange = "[${soul_fire_d_version},)"
     ordering = "NONE"
     side = "BOTH"
