@@ -26,7 +26,7 @@ repositories {
 
 In your `gradle.properties` add this line:
 ```groovy
-soul_fire_d_version = 4.0.0
+soul_fire_d_version = 4.0.2
 ```
 Make sure to point to the latest version.
 
