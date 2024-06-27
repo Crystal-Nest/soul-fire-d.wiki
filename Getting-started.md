@@ -9,6 +9,7 @@ Since Soul Fire'd is built on a MultiLoader environment, you can depend on it re
 In your root `build.gradle` add the following repositories:
 ```groovy
 repositories {
+  maven { url = "https://jitpack.io" } // Required only for 1.18.2
   // Crystal Nest repository where Soul Fire'd is hosted.
   maven {
     name = "Crystal Nest"
@@ -108,7 +109,9 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
   ```toml
   [[dependencies.${mod_id}]]
     modId = "soul_fire_d"
-    type = "required" # Change this to "optional" if Soul Fire'd is not required.
+    # Change this to "optional" if Soul Fire'd is not required.
+    # Change this field to use Forge syntax if on 1.20.2
+    type = "required"
     versionRange = "[${soul_fire_d_version},)"
     ordering = "NONE"
     side = "BOTH"
