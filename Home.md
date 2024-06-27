@@ -5,7 +5,7 @@ It offers a complete, user-friendly API that allows other modders to develop cus
 The mod itself uses its own API to implement coherent behavior for Soul Fire.  
 Built on our custom [MultiLoader environment](https://crystalnest.it/#/generator)
 
-This Wiki is current as of version 4.0.0.  
+This Wiki is current as of version **4.0.0**.  
 A working knowledge of Java and various mod loaders is **required**.  
 The API is thoroughly documented with extensive Javadoc throughout the code.
 
