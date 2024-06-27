@@ -1,4 +1,4 @@
-Welcome to the _soul-fire-d_ wiki!
+Welcome to ***Soul Fire'd*** wiki!
 
 **Soul Fire'd** is a mod designed to create a comprehensive ecosystem centered around fire-related elements.  
 It offers a complete, user-friendly API that allows other modders to develop custom fires and related features.  
