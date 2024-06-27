@@ -1,6 +1,6 @@
 Welcome to ***Soul Fire'd*** wiki!
 
-**Soul Fire'd** is a mod designed to create a comprehensive ecosystem centered around fire-related elements.  
+**Soul Fire'd** (**SF**) is a mod designed to create a comprehensive ecosystem centered around fire-related elements.  
 It offers a complete, user-friendly API that allows other modders to develop custom fires and related features.  
 The mod itself uses its own API to implement coherent behavior for Soul Fire.  
 Built on our custom [MultiLoader environment](https://crystalnest.it/#/generator)
