@@ -17,6 +17,7 @@ repositories {
     url = "https://maven.crystalnest.it"
   }
   // Fuzs repository where Soul Fire'd required dependency FCAP is hosted.
+  // Not needed since 1.21
   maven {
     name = "Fuzs Mod Resources"
     url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
@@ -28,7 +29,7 @@ repositories {
 
 In your `gradle.properties` add this line:
 ```groovy
-soul_fire_d_version = 4.0.2
+soul_fire_d_version = 5.0.0
 ```
 Make sure to point to the latest version.
 
