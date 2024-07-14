@@ -16,8 +16,7 @@ repositories {
     name = "Crystal Nest"
     url = "https://maven.crystalnest.it"
   }
-  // Fuzs repository where Soul Fire'd required dependency FCAP is hosted.
-  // Not needed since 1.21
+  // Fuzs repository where Soul Fire'd required dependency FCAP is hosted. Not needed since 1.21
   maven {
     name = "Fuzs Mod Resources"
     url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
