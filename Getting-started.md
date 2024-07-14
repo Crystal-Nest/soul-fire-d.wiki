@@ -28,7 +28,7 @@ repositories {
 
 In your `gradle.properties` add this line:
 ```groovy
-soul_fire_d_version = 5.0.0
+soul_fire_d_version = 5.0.1
 ```
 Make sure to point to the latest version for the specific Minecraft version.
 
