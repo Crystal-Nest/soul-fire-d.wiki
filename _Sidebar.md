@@ -16,4 +16,8 @@
 ## [Client resources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources)
 ## [Server resources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources)
 ## [Data Driven Fires](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires)
+* [What are they](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires#what-are-they)
+* [Data pack structure](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires#datapack-structure)
+* [JSON files](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires#json-files)
+* [DDFires](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires#ddfires)
 ## [Using the API](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API)
