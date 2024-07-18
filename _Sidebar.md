@@ -2,6 +2,7 @@
 ## [Getting started](https://github.com/Crystal-Nest/soul-fire-d/wiki/Getting-started)
 * [Add as a dependency](https://github.com/Crystal-Nest/soul-fire-d/wiki/Getting-started#add-as-a-dependency)
 ## [Fire](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire)
+* [Fire Type](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-type)
 * [Fire Properties](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-properties)
   - [Before 1.21](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#before-121)
   - [Before 1.19.4](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#before-1194)
