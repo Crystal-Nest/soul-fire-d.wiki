@@ -10,6 +10,10 @@ WIP
 
 WIP
 
+## Fire Behavior
+
+WIP
+
 ## Retrieving Fire Properties
 
 WIP
