@@ -36,6 +36,7 @@
 * [Fire Type](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#fire-type)
 * [Ignite and Douse](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#ignite-and-douse)
 * [Hurting and Healing](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#hurting-and-healing)
+* [Fire Behavior](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#fire-behavior)
 * [Retrieving Fire Properties](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#retrieving-fire-properties)
 * [Retrieving Fire Components](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#retrieving-fire-components)
 * [Retrieving Damage Sources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#retrieving-damage-sources)
