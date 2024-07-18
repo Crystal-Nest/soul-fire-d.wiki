@@ -2,7 +2,7 @@
 
 **Fire**s are the core objects in the API, around which everything revolves.  
 They represent your custom fire and are identified by a unique `ResourceLocation` called **Fire Type**.  
-This Fire Type is made of the mod ID, the one owning the fire, and the fire ID, the name of the fire.
+This Fire Type is made of the Mod Id, the one owning the fire, and the Fire Id, the name of the fire.
 
 ## Fire Properties
 
