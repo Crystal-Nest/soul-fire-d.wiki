@@ -2,7 +2,9 @@
 
 **Fire**s are the core objects in the API, around which everything revolves.  
 They represent your custom fire and are identified by a unique `ResourceLocation` called **Fire Type**.  
-This Fire Type is made of the Mod Id, the one owning the fire, and the Fire Id, the name of the fire.
+A Fire Type consists of two parts: the Mod Id, the one owning the fire, and the Fire Id, the name of the fire.
+
+There are only two reserved Fire Types: the ones for Minecraft Vanilla fire, `DEFAULT_FIRE_TYPE`, and Soul Fire, `SOUL_FIRE_TYPE`.
 
 ## Fire Properties
 
