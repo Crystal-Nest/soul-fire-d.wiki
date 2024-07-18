@@ -2,6 +2,10 @@
 
 WIP
 
+## Slim Fire
+
+WIP
+
 ## Enchantments localization
 
 WIP
