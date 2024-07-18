@@ -42,15 +42,97 @@ Trying to register multiple Fires with the same Fire Id won't throw, but only th
 
 ## Fire Builder
 
-WIP
+Here's a description of each `Fire.Builder` method, one by one with detailed explanation and also a description of the related `Fire` property:
+
+* `setLight(int)`:  
+  _Related property: `Fire#light`, emitted light level by fire related blocks such as fire source, campfire, torch, and lantern._  
+  Sets the light level, defaults to `15`.  
+  Effective only on blocks registered via Soul Fire'd API.
+
+* `setDamage(float)`:  
+  _Related property: `Fire#damage`, fire damage per second._  
+  Sets the damage, defaults to `1.0F`.  
+  The damage can be either positive or negative. Positive hurts, negative heals, `0` does nothing.  
+  What just said can change when applied to undead mobs such as zombies and skeleton as explained below.  
+
+* `setInvertHealAndHarm(boolean)`:  
+  _Related property: `Fire#invertHealAndHarm`, whether to invert harm and heal for mobs that have potion effects inverted (e.g. undead)._  
+  Sets the flag for inverting heal and harm for undeads, defaults to `false`.  
+  Determines whether to invert heal and harm for undeads:  
+  |  Damage  |  Flag   | Effect                                   |
+  |:---------|:--------|:-----------------------------------------|
+  | Positive | `false` | Hurts all entities                       |
+  | Positive | `true`  | Hurts normal entities, heals undead mobs |
+  | Negative | `false` | Heals all entities                       |
+  | Negative | `true`  | Heals normal entities, hurts undead mobs |
+
+* `setCanRainDouse(boolean)`:  
+  _Related property: `Fire#canRainDouse`, whether rain can douse the Fire._  
+  Sets the flag for allowing rain to douse the fire, defaults to `false`.  
+  Effective only on fire source blocks registered via Soul Fire'd API.
+
+* `setOnCampfire()`:  
+  _Related property: `Fire#onCampfireGetter`, `DamageSource` getter for when the entity takes damage from a campfire._  
+  Sets the `onCampfireGetter` `DamageSource` getter, defaults to `Fire.Builder#DEFAULT_ON_CAMPFIRE_GETTER`.
+
+* `setInFire()`:  
+  _Related property: `Fire#inFireGetter`, `DamageSource` getter for when the entity is in or on a block providing fire._  
+  Sets the `inFireGetter` `DamageSource` getter, defaults to `Fire.Builder#DEFAULT_IN_FIRE_GETTER`.
+
+* `setOnFire()`:  
+  _Related property: `Fire#onFireGetter`, `DamageSource` getter for when the entity is burning._  
+  Sets the `onFireGetter` `DamageSource` getter, defaults to `Fire.Builder#DEFAULT_ON_FIRE_GETTER`.
+
+* `setComponent(Fire.Component<?, ?>, ResourceLocation)` / `removeComponent(Fire.Component<?, ?>)`:  
+  _Related property: `Fire#components`, map of all Fire Components._  
+  Changes the value of the specified Fire Component or removes it from the Fire map.  
+  Read more about these in the [dedicated section](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components).
+
+* `setBehavior(Predicate<Entity>)` / `setBehavior(Consumer<Entity>)`:  
+  _Related property: `Fire#behavior`, custom behavior to apply before the entity takes damage or heals._  
+  Sets the custom Fire behavior, either with an explicit return or with an implicit `true`.  
+  The return value determines whether the default hurt/heal behavior should still apply.  
+  Read more about these in the [dedicated section](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API#fire-behavior).
+
+* `reset(ResourceLocation)` / `reset(String, String)` / `reset(String)`:  
+  Resets all current values in the `Fire.Builder` to their default.  
+  The `reset(String)` overload will not reset the Mod Id, useful if you need to register multiple fires of the same mod.
+
+* `build()`:  
+  Returns a new `Fire` instance to register.
 
 ### Before 1.21
 
-WIP
+Before Minecraft 1.21, enchantments were created via code rather than being data driven.  
+For this reason, `Fire.Builder` included the following methods:
+
+* `setFireAspectConfig(Function<FireAspectBuilder, FireAspectBuilder>)`:  
+  _Related property: `Fire#fireAspect`, `FireTypedFireAspectEnchantment` (fire aspect) for the fire._  
+  Sets the Fire Aspect enchantment configuration to use to build the enchantment, defaults to the default configuration.  
+  See [Tweaking enchantments](#tweaking-enchantments) for details on how to tweak the enchantment configuration.
+
+* `removeFireAspect()`:  
+  _Related property: `Fire#fireAspect`, `FireTypedFireAspectEnchantment` (fire aspect) for the fire._  
+  Prevents the generation of the Fire Aspect enchantment for the fire, to be used if you never want the enchantment to exist.  
+  If you wish instead to make the enchantment available depending on your mod configuration, see [Tweaking enchantments](#tweaking-enchantments).
+
+* `setFlameConfig(Function<FlameBuilder, FlameBuilder>)`:  
+  _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire._  
+  Sets the Flame enchantment configuration to use to build the enchantment, defaults to the default configuration.  
+  See [Tweaking enchantments](#tweaking-enchantments) for details on how to tweak the enchantment configuration.
+
+* `removeFlame()`:  
+  _Related property: `Fire#flame`, `FireTypedFlameEnchantment` (flame) for the fire._  
+  Prevents the generation of the Flame enchantment for the fire, to be used if you never want the enchantment to exist.  
+  If you wish instead to make the enchantment available depending on your mod configuration, see [Tweaking enchantments](#tweaking-enchantments).
+
+Furthermore, there was no specific `DamageSource` for campfire, so the method `setOnCampfire()` and the related property didn't exist.
 
 ### Before 1.19.4
 
-WIP
+Before Minecraft 1.19.4, the `DamageSource` was drastically different.  
+It had hardcoded static references for all the damage sources, instead of being more data driven and allowing for damage type tags.  
+For this reason, before 1.19.4, `Fire`s had direct references to their damage source instead of getters (`Function<Entity, DamageSource>`).
 
 ## Tweaking enchantments
 
