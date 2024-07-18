@@ -7,6 +7,7 @@
   - [Before 1.19.4](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#before-1194)
 * [Fire Components](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-components)
 ## [Fire Registration](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration)
+* [Registering](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#registering)
 * [Fire Builder](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#fire-builder)
   - [Before 1.21](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#before-121)
   - [Before 1.19.4](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#before-1194)
