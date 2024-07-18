@@ -12,3 +12,8 @@
   - [Before 1.19.4](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#before-1194)
 * [Tweaking enchantments](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#tweaking-enchantments)
 * [Registering another mod's fire](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#registering-another-mods-fire)
+## [Fire Components](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components)
+## [Client resources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources)
+## [Server resources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources)
+## [Data Driven Fires](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires)
+## [Using the API](https://github.com/Crystal-Nest/soul-fire-d/wiki/Using-the-API)
