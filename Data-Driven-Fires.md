@@ -8,7 +8,7 @@ However, DDFires come with limitations: they can only register `Fire`s from othe
 Note that, since Minecraft 1.21, custom enchantments can be registered via data packs.  
 For custom Fire enchantments, refer to the [dedicated wiki page](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#enchantments).
 
-## Datapack Structure
+## Data pack structure
 
 For a comprehensive guide on creating a data pack, refer to this [guide](https://minecraft.wiki/w/Tutorials/Creating_a_data_pack).  
 Specifically for a DDFires data pack, it must be located in the `datapacks/` folder of the world and must have the following structure:
