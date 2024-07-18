@@ -1,67 +1,76 @@
 ## What are they
-**Data Driven Fires**, or for short DDFires, are `Fire`s that are registered via a datapack rather than a mod.  
-It goes without saying that Soul Fire'd mod must be installed.  
-DDFires can be useful because it's easier, faster and could be more user-friendly to create a datapack rather than a mod just to register a `Fire` of another mod. Furthermore, it's easier to plug into a world, new or existing, a datapack rather than a mod, and just be reloading the datapack or joining the world the DDFires will be synced across all players!    
-However, they also come with their drawbacks: they can be used only to register `Fire`s of another mod and they cannot have enchantments or custom damage sources.
 
-## Datapack structure
-For a detailed guide on how to create a datapack, follow this [guide](https://minecraft.fandom.com/wiki/Tutorials/Creating_a_data_pack).  
-Specifically for a DDFires datapack, it must be located under the `datapacks/` folder of the world and must have the following structure:
+**Data Driven Fires (DDFires)** are `Fire` objects registered via a data pack rather than a mod. Note that the Soul Fire'd mod must be installed for DDFires to function.  
+DDFires offer a more user-friendly, faster, and easier way to register a `Fire` from another mod by using a data pack rather than requiring an extra mod.  
+This method is beneficial because data packs can be easily added to any world (new or existing) and are synchronized across all players by simply reloading the data pack or joining the world.  
+However, DDFires come with limitations: they can only register `Fire`s from other mods and cannot include custom enchantments or damage sources.
+
+Note that, since Minecraft 1.21, custom enchantments can be registered via data packs.  
+For custom Fire enchantments, refer to the [dedicated wiki page](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#enchantments).
+
+## Datapack Structure
+
+For a comprehensive guide on creating a data pack, refer to this [guide](https://minecraft.wiki/w/Tutorials/Creating_a_data_pack).  
+Specifically for a DDFires data pack, it must be located in the `datapacks/` folder of the world and must have the following structure:
 ```
 datapacks >
-  yourdatapackname >
+  your_data_pack_name >
     pack.mcmeta
     data >
-      soulfired >
+      soul_fire_d >
         fires >
           JSON files...
 ```
-To know more about the `pack.mcmeta` file, check out [this section](https://minecraft.fandom.com/wiki/Tutorials/Creating_a_data_pack#Creating_an_MCMETA_file) of the datapack creation guide.  
-Make sure to change `yourdatapackname` to your actual datapack name and to leave all other names unchanged!
+For details about the `pack.mcmeta` file, check out [this section](https://minecraft.wiki/w/Tutorials/Creating_a_data_pack#Creating_a_pack.mcmeta_file) of the data pack creation guide.  
+Ensure you replace `your_data_pack_name` with the actual name of your data pack, keeping all other names unchanged.
 
-## JSON files
-The JSON files are content of a DDFires datapack. There can be more than 1, but each one can register `Fire`s for only 1 mod.
-A JSON file structure is the following:
+## JSON Files
+
+The JSON files are the core content of a DDFires data pack. Each JSON file can register `Fire`s for only one mod.  
+The structure of a JSON file is as follows:
 ```jsonc
 {
-  "mod": "modid",
+  "mod": "mod_id",
   "fires": [
-    // List of Fires of the "modid" mod to register
+    // List of Fires of the "mod_id" mod to register
   ]
 }
 ```
-As anticipated, a DDFires datapack can only register `Fire`s of another mod.  
-For example, if you wanted to register a [BYG](https://github.com/AOCAWOL/BYG) fire, you would put `"byg"` in the place of `"modid"`.  
-Note also that `Fire`s registered via mods take priority over DDFires.
+As mentioned, a DDFires data pack can only register `Fires` from another mod.  
+Note that `Fire`s registered via mods take priority over DDFires.
 
 ## DDFires
-A single actual DDFire is a JSON object, structured as follows:
+
+A single DDFire is represented by a JSON object, structured as follows:
 ```jsonc
 {
-  "fire": "fireid", // The only required field, must correspond to the actual name of the fire as named within the mod's code
-  "damage": 1.0, // Optional. Must be a float, if omitted defaults to 1.0
-  "invertHealAndHarm": false, // Optional. Must be a boolean, if omitted defaults to false
-  "source": null, // Optional. Must be a string or null. If a string, it must be a valid identifier of a block, if null the fire won't have any source block related. Defaults to "modid:fireid_fire"
-  "campfire": , // Optional. Must be a string or null. If a string, it must be a valid identifier of a block, if null the fire won't have any campfire related. Defaults to "modid:fireid_campfire"
+  // The only required field - must match the fire's name within the mod's code
+  "fire": "fire_id",
+  // Float, defaults to 1.0
+  "damage": 1.0,
+  // Boolean, defaults to false
+  "invertHealAndHarm": false,
+  // String or null, must be a valid ResourceLocation, defaults to "mod_id:fire_id_fire"
+  "source": null,
+  // String or null, must be a valid ResourceLocation, defaults to "mod_id:fire_id_campfire"
+  "campfire": null
 }
 ```
-Check the [Building a Fire section](https://github.com/Nyphet/soul-fire-d/wiki/Registering-your-Fire#building-a-fire) of this Wiki for a more detailed description of these 4 properties.  
-As anticipated, due to technical limitations, DDFires cannot register custom enchantments or custom damage sources.
+For a detailed description of these fields, see the [Fire Properties](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-properties) and [Fire Components](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components) sections of this wiki.
 
-To given an example, to register Cryptic Fire from BYG the DDFire would be as follows:
+Here are examples to register Cryptic Fire and Boric Fire from BYG:
 ```jsonc
 {
   "fire": "cryptic",
-  "damage": 3.5 // Damage of Cryptic Fire
-  // Source and campfire are omitted and will thus take their default value: respectively, "byg:cryptic_fire" and "byg:cryptic_campfire"
+  "damage": 3.5
+  // Source and campfire take their default values: "byg:cryptic_fire" and "byg:cryptic_campfire"
 }
 ```
-And to register Boric Fire it would be:
 ```jsonc
 {
   "fire": "boric",
-  "damage": 3.5 // Damage of Boric Fire
-  // Source and campfire are omitted and will thus take their default value: respectively, "byg:boric_fire" and "byg:boric_campfire"
+  "damage": 3.5
+  // Source and campfire take their default values: "byg:boric_fire" and "byg:boric_campfire"
 }
 ```
 The complete JSON file to register both BYG fires would look like this:
@@ -80,9 +89,3 @@ The complete JSON file to register both BYG fires would look like this:
   ]
 }
 ```
-
-## (Fabric 1.16.5 only) Datapack sync event
-Regardless of the mod loader, there is an event triggered on datapack syncing, giving access to the player to whom the datapacks are being synced.  
-This is true for all supported game versions, apart for Fabric 1.16.5 where the Fabric API does not include this event.  
-To overcome this, only for 1.16.5, the Soul Fire'd API provides that same event: `crystalspider.soulfired.api.events.ServerLifecycleEvents#SYNC_DATA_PACK_CONTENTS`.  
-It's exactly the same as `net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents#SYNC_DATA_PACK_CONTENTS`, but ported to 1.16.5.
