@@ -73,7 +73,7 @@ There 3 files to add for each fire sprite, for a total of 6 files:
 **_fire_id_**_fire_side_alt1.png
 
 Each of these files should have the following content:  
-```jsonc
+```json
 {
   "parent": "minecraft:block/template_fire_floor", // Change this to use the file name without the number.
   "textures": {
@@ -86,7 +86,7 @@ Each of these files should have the following content:
 
 **Location**: `assets/mod_id/blockstates/`
 
-```jsonc
+```json
 {
   "multipart": [
     {
@@ -199,7 +199,7 @@ For their content, check out the Vanilla ones.
 **Location**: `assets/mod_id/models/block/`
 
 A single model is required: **_fire_id_**_campfire.json
-```jsonc
+```json
 {
   "parent": "minecraft:block/template_campfire",
   "textures": {
@@ -213,7 +213,7 @@ A single model is required: **_fire_id_**_campfire.json
 
 **Location**: `assets/mod_id/blockstates/`
 
-```jsonc
+```json
 {
   "variants": {
     "facing=east,lit=false": {
@@ -266,7 +266,7 @@ For its content check out the Vanilla one.
 **Location**: `assets/mod_id/models/item/`
 
 A single model is required: **_fire_id_**_campfire.json
-```jsonc
+```json
 {
   "parent": "minecraft:item/generated",
   "textures": {
@@ -297,7 +297,7 @@ For their content, check out the Vanilla ones.
 Two models are required:
 
 **_fire_id_**_lantern.json
-```jsonc
+```json
 {
   "parent": "minecraft:block/template_lantern",
   "textures": {
@@ -307,7 +307,7 @@ Two models are required:
 ```
 
 **_fire_id_**_lantern_hanging.json
-```jsonc
+```json
 {
   "parent": "minecraft:block/template_hanging_lantern",
   "textures": {
@@ -320,7 +320,7 @@ Two models are required:
 
 **Location**: `assets/mod_id/blockstates/`
 
-```jsonc
+```json
 {
   "variants": {
     "hanging=false": {
@@ -349,7 +349,7 @@ For its content check out the Vanilla one.
 **Location**: `assets/mod_id/models/item/`
 
 A single model is required: **_fire_id_**_lantern.json
-```jsonc
+```json
 {
   "parent": "minecraft:item/generated",
   "textures": {
@@ -374,7 +374,7 @@ For its content check out the Vanilla one.
 **Location**: `assets/mod_id/models/block/`
 
 A single model is required: **_fire_id_**_torch.json
-```jsonc
+```json
 {
   "parent": "minecraft:block/template_torch",
   "textures": {
@@ -387,7 +387,7 @@ A single model is required: **_fire_id_**_torch.json
 
 **Location**: `assets/mod_id/blockstates/`
 
-```jsonc
+```json
 {
   "variants": {
     "": {
@@ -412,7 +412,7 @@ There are no required textures since the wall torch block uses the other block t
 **Location**: `assets/mod_id/models/block/`
 
 A single model is required: **_fire_id_**_wall_torch.json
-```jsonc
+```json
 {
   "parent": "minecraft:block/template_torch_wall",
   "textures": {
@@ -425,7 +425,7 @@ A single model is required: **_fire_id_**_wall_torch.json
 
 **Location**: `assets/mod_id/blockstates/`
 
-```jsonc
+```json
 {
   "variants": {
     "facing=east": {
@@ -462,7 +462,7 @@ There are no required textures since the torch item uses the block texture.
 **Location**: `assets/mod_id/models/item/`
 
 A single model is required: **_fire_id_**_torch.json
-```jsonc
+```json
 {
   "parent": "minecraft:item/generated",
   "textures": {
@@ -487,7 +487,7 @@ For its content check out the Vanilla one.
 **Location**: `assets/mod_id/particles/`
 
 A single model is required: **_fire_id_**_flame.json
-```jsonc
+```json
 {
   "textures": [
     "mod_id:fire_id_flame"
