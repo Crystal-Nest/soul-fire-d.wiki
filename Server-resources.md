@@ -13,7 +13,7 @@ Here you can find examples for a custom Fire Aspect and a custom Flame, specific
 You can safely copy-paste them, just make sure to change the `"fire_type"` property to match your Fire Id.
 
 <details>
-  <summary>Fire Aspect</summary>
+  <summary>Soul Fire Aspect</summary>
 
 ```json
 {
@@ -65,7 +65,7 @@ You can safely copy-paste them, just make sure to change the `"fire_type"` prope
 </details>
 
 <details>
-  <summary>Flame</summary>
+  <summary>Soul Flame</summary>
 
 ```json
 {
@@ -105,12 +105,46 @@ You can safely copy-paste them, just make sure to change the `"fire_type"` prope
 
 ### Ignite effect
 
-WIP
+Minecraft provides an enchantment effect, called `minecraft:ignite`, to set entities on fire with an enchantment.  
+Soul Fire'd provides a very similar enchantment effect, called `soul_fire_d:ignite`, to do the same, but with a Fire Type.  
+The format is the exact same as the Vanilla ignite effect, but requires a new property, `"fire_type"`, that needs to be set to a Fire Id.
 
 ### Exclusive sets
 
-WIP
+As you could see by the examples above, Soul Fire'd introduces new enchantment tags for the exclusive set of incompatible enchantments.  
+By default, these tags include Fire Aspect and Soul Fire Aspect, and Flame and Soul Flame.  
+To make your custom Fire enchantments exclusive with the others, you need to add them to these tags.
+
+Under `data/soul_fire_d/tags/enchantment/exclusive_set/` add the file `fire_aspect.json` with the following content:
+```json
+{
+  "replace": false,
+  "values": [
+    "mod_id:fire_id_fire_aspect"
+  ]
+}
+```
+
+Under `data/soul_fire_d/tags/enchantment/exclusive_set/` add the file `flame.json` with the following content:
+```json
+{
+  "replace": false,
+  "values": [
+    "mod_id:fire_id_flame"
+  ]
+}
+```
 
 ## Fire Components data
 
-WIP
+The only Fire Component to require server sided data is `SOURCE_BLOCK`.  
+As for Vanilla Soul Fire, you need to create a block tag to define on which blocks your fire can burn.
+
+Under `data/mod_id/tags/blocks/` add the file `fire_id_fire_base_blocks.json` with the following content:
+```jsonc
+{
+  "values": [
+    // Add here all the blocks you want.
+  ]
+}
+```
