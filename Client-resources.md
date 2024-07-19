@@ -73,7 +73,7 @@ There 3 files to add for each fire sprite, for a total of 6 files:
 **_fire_id_**_fire_side_alt1.png
 
 Each of these files should have the following content:  
-```json
+```jsonc
 {
   "parent": "minecraft:block/template_fire_floor", // Change this to use the file name without the number.
   "textures": {
