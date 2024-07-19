@@ -26,6 +26,7 @@
 * [Data Driven Enchantments](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#data-driven-enchantments)
   - [Definition](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#definition)
   - [Ignite effect](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#ignite-effect)
+  - [Exclusive sets](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#exclusive-sets)
 * [Fire Components data](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#fire-components-data)
 ## [Data Driven Fires](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires)
 * [What are they](https://github.com/Crystal-Nest/soul-fire-d/wiki/Data-Driven-Fires#what-are-they)
