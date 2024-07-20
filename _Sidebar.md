@@ -21,7 +21,7 @@
 * [Fire sprites](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#fire-sprites)
 * [Slim Fire](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#slim-fire)
 * [Enchantments localization](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#enchantments-localization)
-* [Fire Components assets](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#enchantments-localization)
+* [Fire Components assets](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#fire-components-assets)
 ## [Server resources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources)
 * [Data Driven Enchantments](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#data-driven-enchantments)
   - [Definition](https://github.com/Crystal-Nest/soul-fire-d/wiki/Server-resources#definition)
