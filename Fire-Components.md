@@ -1,3 +1,5 @@
+## Use
+
 Fire Components are essential to work with `Fire` related objects, such as blocks and items.  
 Each Fire Component is mapped to a specific registry and stores a `ResourceLocation` that identifies the related object.  
 
