@@ -17,6 +17,8 @@
   - [Before 1.21](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#before-121-1)
 * [Registering another mod's fire](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Registration#registering-another-mods-fire)
 ## [Fire Components](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components)
+* [Use](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components#use)
+* [Registration](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components#registration)
 ## [Client resources](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources)
 * [Fire sprites](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#fire-sprites)
 * [Slim Fire](https://github.com/Crystal-Nest/soul-fire-d/wiki/Client-resources#slim-fire)
