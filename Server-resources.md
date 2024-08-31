@@ -15,11 +15,11 @@ You can safely copy-paste them, just make sure to change the `"fire_type"` prope
 <details>
   <summary>Soul Fire Aspect</summary>
 
-```json
+```jsonc
 {
   "anvil_cost": 4,
   "description": {
-    "translate": "enchantment.minecraft.soul_fire_aspect"
+    "translate": "enchantment.minecraft.soul_fire_aspect" // Change this to match your Mod Id and Fire Id.
   },
   "effects": {
     "minecraft:post_attack": [
@@ -32,7 +32,7 @@ You can safely copy-paste them, just make sure to change the `"fire_type"` prope
             "base": 4.0,
             "per_level_above_first": 4.0
           },
-          "fire_type": "soul"
+          "fire_type": "soul" // Change this to match your Fire Id.
         },
         "enchanted": "attacker",
         "requirements": {
@@ -62,16 +62,28 @@ You can safely copy-paste them, just make sure to change the `"fire_type"` prope
   "weight": 2
 }
 ```
+
+Also remember to add this enchantment to the `smelts_loot` enchantment tag, otherwise mobs that die in one hit won't drop cooked food!  
+To do so, simply add a file called `smelts_loot.json` under `data/minecraft/tags/enchantment/` with the following content:
+
+```jsonc
+{
+  "replace": false,
+  "values": [
+    "mod_id:fire_id_fire_aspect" // Change this to match your Mod Id and Fire Id.
+  ]
+}
+```
 </details>
 
 <details>
   <summary>Soul Flame</summary>
 
-```json
+```jsonc
 {
   "anvil_cost": 4,
   "description": {
-    "translate": "enchantment.minecraft.soul_flame"
+    "translate": "enchantment.minecraft.soul_flame" // Change this to match your Mod Id and Fire Id.
   },
   "effects": {
     "minecraft:projectile_spawned": [
@@ -79,7 +91,7 @@ You can safely copy-paste them, just make sure to change the `"fire_type"` prope
         "effect": {
           "type": "soul_fire_d:ignite",
           "duration": 100.0,
-          "fire_type": "soul"
+          "fire_type": "soul" // Change this to match your Fire Id.
         }
       }
     ]
