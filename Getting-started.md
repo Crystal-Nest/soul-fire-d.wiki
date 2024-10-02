@@ -114,7 +114,7 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
     # Change this field to use Forge syntax if on 1.20.2
     type = "required"
     versionRange = "[${soul_fire_d_version},)"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
   ```
 </details>
@@ -128,7 +128,7 @@ Depending on the mod loader, you need to declare Soul Fire'd dependency in diffe
     modId = "soul_fire_d"
     mandatory = true # Change this to false if Soul Fire'd is not required.
     versionRange = "[${soul_fire_d_version},)"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
   ```
 </details>
