@@ -60,6 +60,7 @@ A Fire Behavior returns a boolean that determines whether the default hurt/heal 
 public static final Fire CUSTOM_FIRE = FireManager.registerFire(FireManager.fireBuilder(CUSTOM_FIRE_TYPE)
   .setBehavior(entity -> {
     // This check determines whether to apply the behavior. The check is custom for this behavior example, change it to suit your needs.
+    // Since 1.21.3, Fire behaviors are called server side only, so the check !livingEntity.level().isClientSide() would be redundant.
     if (entity.isOnFire() && entity instanceof LivingEntity livingEntity && !livingEntity.level().isClientSide()) {
       // The code below is essentially copy-pasted from the Chorus Fruit teleporting logic.
       Level level = livingEntity.level();
