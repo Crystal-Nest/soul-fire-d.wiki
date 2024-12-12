@@ -42,6 +42,10 @@ Note that `Fire`s registered via mods take priority over DDFires.
 ## DDFires
 
 A single DDFire is represented by a JSON object, structured as follows:
+
+<details>
+<summary>Since 1.21.3</summary>
+
 ```jsonc
 {
   // The only required field - must match the fire's name within the mod's code
@@ -50,12 +54,33 @@ A single DDFire is represented by a JSON object, structured as follows:
   "damage": 1.0,
   // Boolean, defaults to false
   "invertHealAndHarm": false,
-  // String or null, must be a valid ResourceLocation, defaults to "mod_id:fire_id_fire"
+  // String, must be a valid ResourceLocation, defaults to "mod_id:fire_id_fire". Use "remove" to prevent association to any source block
+  "source": "remove",
+  // String, must be a valid ResourceLocation, defaults to "mod_id:fire_id_campfire". Use "remove" to prevent association to any campfire block
+  "campfire": "remove"
+}
+```
+</details>
+
+<details>
+<summary>Before 1.21.3</summary>
+
+```jsonc
+{
+  // The only required field - must match the fire's name within the mod's code
+  "fire": "fire_id",
+  // Float, defaults to 1.0
+  "damage": 1.0,
+  // Boolean, defaults to false
+  "invertHealAndHarm": false,
+  // String or null, must be a valid ResourceLocation, defaults to "mod_id:fire_id_fire". If null, no source block will be associated
   "source": null,
-  // String or null, must be a valid ResourceLocation, defaults to "mod_id:fire_id_campfire"
+  // String or null, must be a valid ResourceLocation, defaults to "mod_id:fire_id_campfire". If null, no campfire block will be associated
   "campfire": null
 }
 ```
+</details>
+
 For a detailed description of these fields, see the [Fire Properties](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-properties) and [Fire Components](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire-Components) sections of this wiki.
 
 Here are examples to register Cryptic Fire and Boric Fire from BYG:
