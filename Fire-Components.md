@@ -62,6 +62,9 @@ That's all, but it's mandatory to respect these rules.
 
 <details>
   <summary><b><code>SOURCE_BLOCK</code></b></summary>
+  <br>
+  <details>
+    <summary><b>Since 1.21.3</b></summary>
 
 ```java
 /**
@@ -75,11 +78,35 @@ public static final TagKey<Block> CUSTOM_FIRE_BASE_BLOCKS = TagKey.create(Regist
  * 
  * Note that MapColor is called MaterialColor before 1.19.4
  */
-  public static final Supplier<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE);
+  public static final Supplier<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE, CustomFireBlock::new);
 ```
 
 `CustomFireBlock` is a class provided by Soul Fire'd API to easily create fire blocks that integrate with the API.  
-If you want to customize it, you should subclass it.
+If you want to customize it  further, you should subclass it.
+  </details>
+  <details>
+    <summary><b>Before 1.21.3</b></summary>
+
+```java
+/**
+ * Create the Block Tag reference for your base blocks.
+ */
+public static final TagKey<Block> CUSTOM_FIRE_BASE_BLOCKS = TagKey.create(Registries.BLOCK, new ResourceLocation(MOD_ID, "custom_fire_base_blocks"));
+
+/**
+ * Register your fire source block, the actual fire block in-game.
+ * Choose a block tag, which can also be custom, that will serve as your fire base block: when a block of that kind is set on fire, your fire will be used instead of the normal one.
+ * 
+ * Note that MapColor is called MaterialColor before 1.19.4
+ */
+  public static final CobwebEntry<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE);
+```
+
+`CustomFireBlock` is a class provided by Soul Fire'd API to easily create fire blocks that integrate with the API.  
+If you want to customize it further, you should subclass it.
+  </details>
+
+---
 </details>
 
 <details>
@@ -90,7 +117,7 @@ If you want to customize it, you should subclass it.
  * Register your campfire block.
  * The boolean determines whether it should spawn ember particles.
  */
-public static final Supplier<CustomCampfireBlock> CUSTOM_CAMPFIRE = FireManager.registerCampfire(CUSTOM_FIRE_TYPE, false);
+public static final CobwebEntry<CustomCampfireBlock> CUSTOM_CAMPFIRE = FireManager.registerCampfire(CUSTOM_FIRE_TYPE, false);
 ```
 
 `CustomCampfireBlock` is a class provided by Soul Fire'd API to easily create campfire blocks that integrate with the API.  
