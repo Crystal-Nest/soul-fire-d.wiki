@@ -1,7 +1,7 @@
 ## Use
 
 Fire Components are essential to work with `Fire` related objects, such as blocks and items.  
-Each Fire Component is mapped to a specific registry and stores a `ResourceLocation` that identifies the related object.  
+Each Fire Component is mapped to a specific registry and stores a `ResourceLocation` that identifies the related object.
 
 * `Fire.Component#SOURCE_BLOCK`: References the fire source block.
 
@@ -64,7 +64,7 @@ That's all, but it's mandatory to respect these rules.
   <summary><b><code>SOURCE_BLOCK</code></b></summary>
   <br>
   <details>
-    <summary><b>Since 1.21.3</b></summary>
+    <summary><i>Since 1.21.3</i></summary>
 
 ```java
 /**
@@ -85,7 +85,7 @@ public static final TagKey<Block> CUSTOM_FIRE_BASE_BLOCKS = TagKey.create(Regist
 If you want to customize it  further, you should subclass it.
   </details>
   <details>
-    <summary><b>Before 1.21.3</b></summary>
+    <summary><i>Before 1.21.3</i></summary>
 
 ```java
 /**
@@ -105,12 +105,107 @@ public static final TagKey<Block> CUSTOM_FIRE_BASE_BLOCKS = TagKey.create(Regist
 `CustomFireBlock` is a class provided by Soul Fire'd API to easily create fire blocks that integrate with the API.  
 If you want to customize it further, you should subclass it.
   </details>
-
----
 </details>
 
 <details>
   <summary><b><code>CAMPFIRE_BLOCK</code></b></summary>
+  <br>
+  <details>
+    <summary><i>Since 1.21.3</i></summary>
+
+```java
+/**
+ * Register your campfire block.
+ * The boolean determines whether it should spawn ember particles.
+ */
+public static final CobwebEntry<CustomCampfireBlock> CUSTOM_CAMPFIRE = FireManager.registerCampfire(fireType, spawnParticles, CustomCampfireBlock::new);
+```
+
+`CustomCampfireBlock` is a class provided by Soul Fire'd API to easily create campfire blocks that integrate with the API.  
+If you want to customize it further, you should subclass it.
+
+When customizing campfires there are a few things to know to do it properly.  
+Vanilla campfires a Block Entity to handle their inventory and behavior.  
+`CustomCampfireBlock`s are no different, but they don't use the same Vanilla Block Entity. This is because Vanilla Block Entities can tick only on a specific set of blocks, so when creating new blocks there is a need to create new Block Entities.  
+Luckily, Soul Fire'd API provides a `DynamicBlockEntityType` to register custom Block Entities that can be applied to a dynamic list of blocks.  
+By default, campfires registered with the API will already have a ticking Block Entity for them, but you might want to customize the ticking behavior.
+
+To fully customize any campfire behavior, first create two classes, let's call them `MyCampfireBlock` and `MyCampfireBlockEntity`, which subclass `CustomCampfireBlockEntity` and `CustomCampfireBlock` respectively.
+
+Customizing a campfire block mostly means customizing the ticking Block Entity behaviors.  
+Inside `MyCampfireBlockEntity`, override the method `getType()` to return a new Block Entity Type you'll need to register as follows:
+```java
+public static final CobwebEntry<DynamicBlockEntityType<MyCampfireBlockEntity>> MY_CAMPFIRE_ENTITY_TYPE = CobwebRegistry.of(Registries.BLOCK_ENTITY_TYPE, MOD_ID).register(
+  // Use the same name as the campfire, which defaults to Fire Id + "_campfire"
+  "custom_campfire",
+  () -> new DynamicBlockEntityType<>(MyCampfireBlockEntity::new)
+);
+```
+And in your `MyCampfireBlock` class override the following methods:
+```java
+// In your MyCampfireBlock class...
+
+/**
+ * Override to return your MyCampfireBlockEntity instance.
+ */
+@Override
+public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
+  return new MyCampfireBlockEntity(pos, state);
+}
+
+/**
+ * Override to return your MY_CAMPFIRE_ENTITY_TYPE.
+ */
+@Override
+protected DynamicBlockEntityType<CustomCampfireBlockEntity> getBlockEntityType() {
+  return MY_CAMPFIRE_ENTITY_TYPE.get();
+}
+```
+Then, you can override any method you want in either classes to customize your behavior.
+
+However, there are three static methods from the Block Entity that need further care to be customized properly.  
+Since they are static, they cannot be overridden, and you instead need to create new static methods in your `MyCampfireBlockEntity`.  
+Once that's done, to make the campfire actually use them you need to override the following methods:
+```java
+// In your MyCampfireBlock class...
+
+/**
+ * Return the particleTick override for the custom campfire block entity.
+ */
+@Override
+protected BlockEntityTicker<CampfireBlockEntity> particleTick() {
+  return MyCampfireBlockEntity::customParticleTick;
+}
+
+/**
+ * Return the cookTick override for the custom campfire block entity.
+ */
+@Override
+protected <T extends Recipe<SingleRecipeInput>> BlockEntityTicker<CampfireBlockEntity> cookTick(RecipeManager.CachedCheck<SingleRecipeInput, T> cachedCheck) {
+  return (level, pos, state, blockEntity) -> MyCampfireBlockEntity.customCookTick((ServerLevel) level, pos, state, blockEntity, cachedCheck);
+}
+
+/**
+ * Return the cooldownTick override for the custom campfire block entity.
+ */
+@Override
+protected BlockEntityTicker<CampfireBlockEntity> cooldownTick() {
+  return MyCampfireBlockEntity::customCooldownTick;
+}
+
+/**
+ * Return your custom recipe type.
+ * This does not require any change in your "MyCampfireBlockEntity".
+ * Generally, there is no need to override this.
+ */
+@Override
+protected RecipeType<? extends Recipe<SingleRecipeInput>> recipeType() {
+  return CUSTOM_RECIPE_TYPE;
+}
+```
+  </details>
+  <details>
+    <summary><i>Before 1.21.3</i></summary>
 
 ```java
 /**
@@ -121,20 +216,20 @@ public static final CobwebEntry<CustomCampfireBlock> CUSTOM_CAMPFIRE = FireManag
 ```
 
 `CustomCampfireBlock` is a class provided by Soul Fire'd API to easily create campfire blocks that integrate with the API.  
-If you want to customize it, you should subclass it.
+If you want to customize it further, you should subclass it.
 
 When customizing campfires there are a few things to know to do it properly.  
 Vanilla campfires a Block Entity to handle their inventory and behavior.  
 `CustomCampfireBlock`s are no different, but they don't use the same Vanilla Block Entity. This is because Vanilla Block Entities can tick only on a specific set of blocks, so when creating new blocks there is a need to create new Block Entities.  
-Luckily, Soul Fire'd API provides a `DynamicBlockEntityType` to register custom Block Entities that can be applied to a dyanmic list of blocks.  
+Luckily, Soul Fire'd API provides a `DynamicBlockEntityType` to register custom Block Entities that can be applied to a dynamic list of blocks.  
 By default, campfires registered with the API will already have a ticking Block Entity for them, but you might want to customize the ticking behavior.
 
-To fully customize any campfire behavior, first create two classes, let's call them `MyCampfireBlock` and `MyCampfireBlockEntity`, which subclass `CustomCampfireBlockEntity` and `CustomCampfireBlock`.
+To fully customize any campfire behavior, first create two classes, let's call them `MyCampfireBlock` and `MyCampfireBlockEntity`, which subclass `CustomCampfireBlockEntity` and `CustomCampfireBlock` respectively.
 
 Customizing a campfire block mostly means customizing the ticking Block Entity behaviors.  
 Inside `MyCampfireBlockEntity`, override the method `getType()` to return a new Block Entity Type you'll need to register as follows:
 ```java
-public static final Supplier<DynamicBlockEntityType<MyCampfireBlockEntity>> MY_CAMPFIRE_ENTITY_TYPE = CobwebRegistry.of(Registries.BLOCK_ENTITY_TYPE, MOD_ID).register(
+public static final CobwebEntry<DynamicBlockEntityType<MyCampfireBlockEntity>> MY_CAMPFIRE_ENTITY_TYPE = CobwebRegistry.of(Registries.BLOCK_ENTITY_TYPE, MOD_ID).register(
   // Use the same name as the campfire, which defaults to Fire Id + "_campfire"
   "custom_campfire",
   () -> new DynamicBlockEntityType<>(MyCampfireBlockEntity::new)
@@ -192,6 +287,7 @@ protected BlockEntityTicker<CampfireBlockEntity> cooldownTick() {
   return MyCampfireBlockEntity::customCooldownTick;
 }
 ```
+  </details>
 </details>
 
 <details>
@@ -200,8 +296,9 @@ protected BlockEntityTicker<CampfireBlockEntity> cooldownTick() {
 ```java
 /**
  * Register your campfire item.
+ * If you want to register a subclass of BlockItem you can use the other registerCampfireItem overloads.
  */
-public static final Supplier<BlockItem> CUSTOM_CAMPFIRE_ITEM = FireManager.registerCampfireItem(CUSTOM_FIRE_TYPE);
+public static final CobwebEntry<BlockItem> CUSTOM_CAMPFIRE_ITEM = FireManager.registerCampfireItem(CUSTOM_FIRE_TYPE);
 ```
 </details>
 
@@ -211,12 +308,13 @@ public static final Supplier<BlockItem> CUSTOM_CAMPFIRE_ITEM = FireManager.regis
 ```java
 /**
  * Register your lantern block.
+ * If you want to register a subclass of CustomLanternBlock, you can use the other registerLantern overload.
  */
-public static final Supplier<CustomLanternBlock> CUSTOM_LANTERN = FireManager.registerLantern(CUSTOM_FIRE_TYPE);
+public static final CobwebEntry<CustomLanternBlock> CUSTOM_LANTERN = FireManager.registerLantern(CUSTOM_FIRE_TYPE);
 ```
 
 `CustomLanternBlock` is a class provided by Soul Fire'd API to easily create lantern blocks that integrate with the API.  
-If you want to customize it, you should subclass it.
+If you want to customize it further, you should subclass it.
 </details>
 
 <details>
@@ -225,8 +323,9 @@ If you want to customize it, you should subclass it.
 ```java
 /**
  * Register your lantern item.
+ * If you want to register a subclass of BlockItem you can use the other registerLanternItem overloads.
  */
-public static final Supplier<BlockItem> CUSTOM_LANTERN_ITEM = FireManager.registerLanternItem(CUSTOM_FIRE_TYPE);
+public static final CobwebEntry<BlockItem> CUSTOM_LANTERN_ITEM = FireManager.registerLanternItem(CUSTOM_FIRE_TYPE);
 ```
 </details>
 
@@ -236,12 +335,13 @@ public static final Supplier<BlockItem> CUSTOM_LANTERN_ITEM = FireManager.regist
 ```java
 /**
  * Register both your torch and wall torch blocks.
+ * If you want to register subclasses of CustomTorchBlock and CustomWallTorchBlock you can use the other registerTorch overloads.
  */
-public static final Pair<Supplier<CustomTorchBlock>, Supplier<CustomWallTorchBlock>> CUSTOM_TORCH = FireManager.registerTorch(CUSTOM_FIRE_TYPE);
+public static final Pair<CobwebEntry<CustomTorchBlock>, CobwebEntry<CustomWallTorchBlock>> CUSTOM_TORCH = FireManager.registerTorch(CUSTOM_FIRE_TYPE);
 ```
 
 `CustomTorchBlock` and `CustomWallTorchBlock` are classes provided by Soul Fire'd API to easily create torch blocks that integrate with the API.  
-If you want to customize them, you should subclass them.
+If you want to customize them further, you should subclass them.
 </details>
 
 <details>
@@ -250,8 +350,9 @@ If you want to customize them, you should subclass them.
 ```java
 /**
  * Register your torch item.
+ * If you want to register a subclass of BlockItem you can use the other registerTorchItem overloads.
  */
-public static final Supplier<StandingAndWallBlockItem> CUSTOM_TORCH_ITEM = FireManager.registerTorchItem(CUSTOM_FIRE_TYPE);
+public static final CobwebEntry<StandingAndWallBlockItem> CUSTOM_TORCH_ITEM = FireManager.registerTorchItem(CUSTOM_FIRE_TYPE);
 ```
 </details>
 
@@ -261,7 +362,8 @@ public static final Supplier<StandingAndWallBlockItem> CUSTOM_TORCH_ITEM = FireM
 ```java
 /**
  * Register your flame particle.
+ * If you want to register a subclass of SimpleParticleType, you can use the other registerParticle overload.
  */
-public static final Supplier<SimpleParticleType> CUSTOM_FIRE_FLAME = FireManager.registerParticle(CUSTOM_FIRE_TYPE);
+public static final CobwebEntry<SimpleParticleType> CUSTOM_FIRE_FLAME = FireManager.registerParticle(CUSTOM_FIRE_TYPE);
 ```
 </details>
