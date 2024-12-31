@@ -12,9 +12,16 @@ repositories {
   // Required only for 1.18.2
   maven { url = "https://jitpack.io" }
   // Crystal Nest repository where Soul Fire'd is hosted.
-  maven {
-    name = "Crystal Nest"
-    url = "https://maven.crystalnest.it"
+  exclusiveContent {
+    forRepository {
+      maven {
+        name = "Crystal Nest"
+        url = "https://maven.crystalnest.it"
+      }
+    }
+    filter {
+      includeGroup "it.crystalnest"
+    }
   }
   // Fuzs repository where Soul Fire'd required dependency FCAP is hosted. Not needed since 1.21
   maven {
