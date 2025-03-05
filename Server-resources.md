@@ -2,6 +2,8 @@
 
 **_Data driven enchantments are available since Minecraft 1.21 only._**
 
+_If you wish for your data driven enchantments to be toggleable by the user, check out the [Static Resource Packs API by Cobweb](https://github.com/Crystal-Nest/cobweb/wiki/Common-API#static-resource-packs)_
+
 ### Definition
 
 How to define data driven enchantments is out of scope for this wiki, but you can follow these guides:
