@@ -165,12 +165,25 @@ Returns the damage source value for that `Fire` or the default one if no `Fire` 
 
 ## Handling NBTs
 
-There is an NBT to save and load the Fire Type on entities: `FireManager#FIRE_TYPE_TAG`.
+There is an NBT to save and load the Fire Type on entities: `FireManager#FIRE_TYPE_TAG`.  
+There are two methods used to write and read a Fire Type from NBTs.
 
-There are two methods used to write and read a Fire Type from NBTs:
+<details>
+  <summary>Since 1.21.6</summary>
+
+- `writeNbt(ValueOutput, ResourceLocation)`:  
+  Writes to the NBT output the given Fire Type.
+
+- `readNbt(ValueInput)`:  
+  Reads a Fire Type from the given NBT input.
+</details>
+
+<details>
+  <summary>Before 1.21.6</summary>
 
 - `writeNbt(CompoundTag, ResourceLocation)`:  
   Writes to an NBT the given Fire Type.
 
 - `readNbt(CompoundTag)`:  
   Reads a Fire Type from the given NBT.
+</details>
