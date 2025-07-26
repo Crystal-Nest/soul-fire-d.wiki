@@ -78,7 +78,7 @@ public static final TagKey<Block> CUSTOM_FIRE_BASE_BLOCKS = TagKey.create(Regist
  * 
  * Note that MapColor is called MaterialColor before 1.19.4
  */
-  public static final Supplier<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE, CustomFireBlock::new);
+public static final Supplier<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE, CustomFireBlock::new);
 ```
 
 `CustomFireBlock` is a class provided by Soul Fire'd API to easily create fire blocks that integrate with the API.  
@@ -99,7 +99,7 @@ public static final TagKey<Block> CUSTOM_FIRE_BASE_BLOCKS = TagKey.create(Regist
  * 
  * Note that MapColor is called MaterialColor before 1.19.4
  */
-  public static final CobwebEntry<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE);
+public static final CobwebEntry<CustomFireBlock> CUSTOM_FIRE_SOURCE = FireManager.registerFireSource(CUSTOM_FIRE_TYPE, CUSTOM_FIRE_BASE_BLOCKS, MapColor.COLOR_PURPLE);
 ```
 
 `CustomFireBlock` is a class provided by Soul Fire'd API to easily create fire blocks that integrate with the API.  
