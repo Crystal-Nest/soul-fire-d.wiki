@@ -29,7 +29,7 @@ We will take care of adding full support, even by creating the new lowered sprit
 ## Enchantments localization
 
 If you add custom Fire enchantments, you also need to add translations for them.  
-Luckily, this is very simple, just put under `assets/mod_id/lang/` a JSON file named `us_us.json` with the following entries:
+Luckily, this is very simple, just put under `assets/mod_id/lang/` a JSON file named `en_us.json` with the following entries:
 ```json
 {
   "enchantment.mod_id.fire_id_fire_aspect": "",
