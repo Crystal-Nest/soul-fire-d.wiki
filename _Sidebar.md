@@ -1,6 +1,7 @@
 ## [Home](https://github.com/Crystal-Nest/soul-fire-d/wiki)
 ## [Getting started](https://github.com/Crystal-Nest/soul-fire-d/wiki/Getting-started)
 * [Add as a dependency](https://github.com/Crystal-Nest/soul-fire-d/wiki/Getting-started#add-as-a-dependency)
+## [Porting to Prometheus](https://github.com/Crystal-Nest/soul-fire-d/wiki/Porting-to-Prometheus)
 ## [Fire](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire)
 * [Fire Type](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-type)
 * [Fire Properties](https://github.com/Crystal-Nest/soul-fire-d/wiki/Fire#fire-properties)
