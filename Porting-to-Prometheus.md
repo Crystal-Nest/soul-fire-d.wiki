@@ -15,8 +15,9 @@ If your mod depended on the Soul Fire’d API, follow this guide to migrate.
 2. **Add Prometheus** as a dependency if compilation breaks due to missing API types.
 3. **Rename namespaces:** `soul_fire_d` → `prometheus`.
 4. **Adopt 1.21.3+ API shapes** everywhere (Prometheus unifies 1.21/1.21.1 to match 1.21.3+).
-5. **Adjust the changes below** if you use affected classes or JSON schemas.
-6. Rebuild, run, and test your fires and blocks.
+5. **Add a call to `Fire.Builder#setDefaultComponents()`** before building each of your fires.
+6. **Adjust the changes below** if you use affected classes or JSON schemas.
+7. Rebuild, run, and test your fires and blocks.
 
 > Tip: If you don’t reference `SOUL_FIRE_TYPE`, you can remove Soul Fire’d from your dependencies after adding Prometheus.
 
@@ -49,6 +50,7 @@ Use the **1.21.3+ format** for all 1.21.x targets. Validate your existing DDF en
 
 * `DynamicBlockEntityType` **moved to Cobweb**.
 * `CustomCampfireBlock#getBlockEntityType()` now returns `BlockEntityType` instead of `DynamicBlockEntityType`.
+* **Fire Components are now absent by default when building a Fire**. Added the new `Fire.Builder#setDefaultComponents()` method to easily set the default value for every Fire Component.
 * **Namespace rename:** every `soul_fire_d` API reference becomes `prometheus`.
 * `SOUL_FIRE_TYPE` remains in Soul Fire’d, but is now exposed as **`FireRegistry#SOUL_FIRE_TYPE`**.
 
