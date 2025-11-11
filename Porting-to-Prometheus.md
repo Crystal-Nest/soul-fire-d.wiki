@@ -7,7 +7,7 @@ Prometheus is the new core mod that exposes data‑driven fire mechanics and API
 
 Learn more about Prometheus [here](https://github.com/Crystal-Nest/prometheus/wiki).
 
-If your mod depended on the Soul Fire’d API, follow this guide to migrate.
+If your mod depended on Soul Fire’d API, follow this guide to migrate.
 
 ## TL;DR migration checklist
 
