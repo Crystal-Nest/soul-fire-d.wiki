@@ -19,8 +19,6 @@ If your mod depended on Soul Fire’d API, follow this guide to migrate.
 6. **Adjust the changes below** if you use affected classes or JSON schemas.
 7. Rebuild, run, and test your fires and blocks.
 
-> Tip: If you don’t reference `SOUL_FIRE_TYPE`, you can remove Soul Fire’d from your dependencies after adding Prometheus.
-
 ## Terminology updates
 
 Prometheus standardizes wiki and code terms.
@@ -52,7 +50,7 @@ Use the **1.21.3+ format** for all 1.21.x targets. Validate your existing DDF en
 * `CustomCampfireBlock#getBlockEntityType()` now returns `BlockEntityType` instead of `DynamicBlockEntityType`.
 * **Fire Components are now absent by default when building a Fire**. Added the new `Fire.Builder#setDefaultComponents()` method to easily set the default value for every Fire Component.
 * **Namespace rename:** every `soul_fire_d` API reference becomes `prometheus`.
-* `SOUL_FIRE_TYPE` remains in Soul Fire’d, but is now exposed as **`FireRegistry#SOUL_FIRE_TYPE`**.
+* `SOUL_FIRE_TYPE` is both in Soul Fire’d, now exposed as **`FireRegistry#SOUL_FIRE_TYPE`**, and in Prometheus, with the usual `FireManager#SOUL_FIRE_TYPE`. The suggested use is the one from Prometheus for consistency.
 
 ## Troubleshooting
 
